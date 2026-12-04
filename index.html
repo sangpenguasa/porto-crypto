@@ -226,6 +226,42 @@ body.light-theme tfoot tr{background:rgba(224,224,224,.5)}
 .rb-row .nm{font-weight:600}
 .rb-row .rg{margin-left:auto;font-family:'Roboto',sans-serif;font-weight:600;text-align:right}
 .rb-info{font-size:12px;color:var(--text-secondary);margin-top:14px;line-height:1.7}
+button.username-container{border:0;font:inherit;cursor:pointer;color:var(--text-secondary)}
+button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-primary)}
+.wl-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.wl-title{font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
+.wl-title i{color:#f0b90b}
+.wl-sub{font-size:13px;color:var(--text-secondary);margin-top:2px}
+.wl-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wl-list{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:4px 16px;margin-bottom:26px}
+.wl-row{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--card-border);cursor:pointer;font-family:'Roboto',sans-serif}
+.wl-row:last-child{border-bottom:0}
+.wl-row:hover{background:rgba(67,97,238,.07)}
+.wl-logo{flex:none;width:32px}
+.wl-logo .coin-logo{width:32px;height:32px}
+.wl-sym{width:150px;font-weight:700;font-size:15px}
+.wl-sym small{color:var(--text-secondary);font-weight:400}
+.wl-tag{margin-left:6px;padding:1px 6px;border-radius:5px;font-size:10px;font-weight:700;background:rgba(240,185,11,.18);color:#f0b90b}
+.wl-spark{width:90px;height:26px;flex:none}
+.wl-px{flex:1;text-align:right;font-weight:600;font-size:16px}
+.wl-ch{width:78px;text-align:center;padding:6px 0;border-radius:7px;font-size:13px;font-weight:700;background:var(--soft);color:var(--text-secondary)}
+.wl-ch.up{background:rgba(34,171,148,.16);color:#22ab94}.wl-ch.dn{background:rgba(247,82,95,.16);color:#f7525f}
+.wl-icon{border:0;background:transparent;color:var(--text-secondary);cursor:pointer;padding:9px;border-radius:8px;font-size:15px}
+.wl-icon:hover{background:var(--soft);color:var(--text-primary)}
+.wl-icon.on{color:var(--primary)}
+.wl-empty{text-align:center;padding:36px 10px;color:var(--text-secondary)}
+.wl-empty .mk-quick{justify-content:center;margin:14px 0}
+.wl-warn,.wl-okline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;border-radius:10px;font-size:14px;margin-bottom:10px}
+.wl-warn{background:rgba(255,169,77,.14);color:var(--warning)}
+.wl-okline{background:rgba(34,171,148,.14);color:#22ab94}
+.wl-profile h4{margin:22px 0 10px;font-size:16px}
+.wl-profile h4:first-child{margin-top:0}
+.wl-grid{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px}
+.wl-grid span:nth-child(odd){color:var(--text-secondary)}
+.wl-fields{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.wl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.wl-link{display:inline-block;margin:10px 0;color:var(--primary);font-weight:600;word-break:break-all}
+@media(max-width:760px){.wl-spark{display:none}.wl-sym{width:110px}}
 @media(max-width:992px){.tabs{flex-direction:column;border-radius:var(--radius)}.form-row{flex-direction:column}}
 @media(max-width:768px){.price-content{flex-direction:column;align-items:stretch}.dashboard-price-display{width:100%;justify-content:center}}
 </style>
@@ -266,7 +302,7 @@ body.light-theme tfoot tr{background:rgba(224,224,224,.5)}
         <h1>PORTO REALTIME</h1>
       </div>
       <div class="header-actions">
-        <div id="currentUsername" class="username-container"></div>
+        <button id="currentUsername" class="username-container" type="button" title="Profil &amp; pengaturan akun"></button>
         <span id="roleBadge" class="role-badge hidden"></span>
         <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
         <button class="btn btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
@@ -276,6 +312,7 @@ body.light-theme tfoot tr{background:rgba(224,224,224,.5)}
     <div class="tabs">
       <div class="tab active" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</div>
       <div class="tab" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</div>
+      <div class="tab" data-tab="watchlist"><i class="fas fa-star"></i> Watchlist</div>
       <div class="tab" data-tab="market"><i class="fas fa-chart-area"></i> Chart</div>
       <div class="tab" data-tab="rainbow"><i class="fas fa-rainbow"></i> Rainbow</div>
       <div class="tab hidden" id="adminTab" data-tab="admin"><i class="fas fa-user-shield"></i> Admin</div>
@@ -394,6 +431,28 @@ body.light-theme tfoot tr{background:rgba(224,224,224,.5)}
         <table id="recentTransactions" style="min-width:700px">
           <thead><tr><th>Date</th><th>Coin</th><th>Type</th><th>Price</th><th>Amount</th><th>Value</th></tr></thead>
           <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Watchlist -->
+    <div id="watchlist" class="tab-content">
+      <div class="wl-head">
+        <div><div class="wl-title"><i class="fas fa-star"></i> Watchlist</div><div class="wl-sub" id="wlSub">-</div></div>
+        <span class="mk-live" id="wlLive"><i></i><span id="wlLiveText">Menyambung…</span></span>
+        <button class="btn" id="wlAdd"><i class="fas fa-plus"></i> Tambah koin</button>
+      </div>
+      <div class="wl-chips" id="wlChips"></div>
+      <div class="wl-list" id="wlRows"></div>
+      <div class="table-container">
+        <div class="table-header">
+          <h2><i class="fab fa-telegram"></i> Alert Telegram</h2>
+          <button class="btn" id="wlTgBtn"><i class="fas fa-user-circle"></i> Pengaturan Telegram</button>
+        </div>
+        <div id="wlTgStatus"></div>
+        <table style="min-width:760px">
+          <thead><tr><th>Koin</th><th>Kondisi</th><th>Target (USDT)</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+          <tbody id="wlAlertBody"></tbody>
         </table>
       </div>
     </div>
@@ -753,6 +812,8 @@ function forceLogout(message) {
   S.transactions = []; S.prices = {}; S.prevPrices = {}; S.tracker = {}; S.prevTracker = {}; S.changes = {};
   S.selectedCoin = '';
   if (S.chart) { S.chart.destroy(); S.chart = null; }
+  wlStop();
+  W.items = []; W.alerts = []; W.prices = {}; W.spark = {}; W.sparkTs = {}; W.listCache = {};
   marketStop();
   rainbowStop();
   ADMIN.users = [];
@@ -1429,7 +1490,7 @@ const M = {
   inited: false, active: false, market: 'spot', symbol: 'BTCUSDT', token: 0,
   list: [], listFor: '', listTs: 0,
   ticker: null, ws: null, wsOk: false, poll: null, renderTimer: null,
-  daily: null, dailyCache: {}, dataMarket: 'spot', tvKey: '', seasonChart: null, lastPx: null, logoFor: ''
+  daily: null, dailyCache: {}, dataMarket: 'spot', tvKey: '', seasonChart: null, lastPx: null, logoFor: '', pending: null
 };
 const QUICK = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE'];
 const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -1579,14 +1640,19 @@ function marketSelect(symbol, market) {
 /* ---- siklus hidup ---- */
 function marketEnter() {
   M.active = true;
+  const p = M.pending;
+  M.pending = null;
   if (!M.inited) {
     M.inited = true;
     try {
       const s = JSON.parse(localStorage.getItem('porto_market_sel') || 'null');
       if (s && /^[A-Z0-9]{2,20}$/.test(s.s)) { M.symbol = s.s; M.market = s.m === 'perp' ? 'perp' : 'spot'; }
     } catch (e) { /* abaikan */ }
+    if (p) { M.symbol = p.s; M.market = p.m; }
     buildQuick();
     marketSelect(M.symbol, M.market);
+  } else if (p) {
+    marketSelect(p.s, p.m);
   } else {
     marketLoad();
   }
@@ -2115,12 +2181,475 @@ function initMarketEvents() {
   });
 }
 
+/* ======================= HELPER DOM ======================= */
+function h(tag, props) {
+  const e = document.createElement(tag);
+  if (props) Object.keys(props).forEach(k => {
+    const v = props[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  });
+  Array.prototype.slice.call(arguments, 2).flat().forEach(c => {
+    if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  });
+  return e;
+}
+
+/* ======================= WATCHLIST & ALERT TELEGRAM ======================= */
+const W = {
+  items: [], alerts: [], tg: { configured: false, linked: false, bot: '' }, engine: { lastRun: '', error: '' },
+  prices: {}, spark: {}, sparkTs: {}, filter: 'all', active: false, token: 0, ws: {}, wsOk: {},
+  poll: null, alertTimer: null, updTimer: null, listCache: {}
+};
+const WL_FILTERS = [['all', 'Semua'], ['spot', 'Spot'], ['perp', 'Perpetual'], ['gainers', 'Gainers'], ['losers', 'Losers']];
+const wlKey = (m, s) => m + ':' + s;
+const baseOf = s => s.replace(/USDT$/, '');
+function wlChange(key) { const p = W.prices[key]; return p && p.o > 0 ? (p.c / p.o - 1) * 100 : null; }
+
+function sparkSvg(v) {
+  if (!v || v.length < 2) return '';
+  const mx = Math.max.apply(null, v), mn = Math.min.apply(null, v), rg = (mx - mn) || 1, n = v.length - 1;
+  const pts = v.map((x, i) => (i / n * 88 + 1).toFixed(1) + ',' + (24 - (x - mn) / rg * 22).toFixed(1)).join(' ');
+  const col = v[v.length - 1] >= v[0] ? '#22ab94' : '#f7525f';
+  return '<svg width="90" height="26" viewBox="0 0 90 26" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+}
+
+function wlAllWsOk() {
+  return ['spot', 'perp'].every(m => !W.items.some(i => i.market === m) || W.wsOk[m]);
+}
+function wlUpdateLive() {
+  const ok = wlAllWsOk();
+  $('wlLive').className = 'mk-live' + (ok && W.items.length ? ' ok' : '');
+  $('wlLiveText').textContent = !W.items.length ? 'Belum ada koin' : (ok ? 'Realtime (WebSocket)' : 'Menyambung… / polling');
+}
+
+function applyWlData(d) {
+  W.items = d.watchlist || [];
+  W.alerts = d.alerts || [];
+  if (d.telegram) W.tg = d.telegram;
+  if (d.engine) W.engine = d.engine;
+}
+
+async function wlEnter() {
+  W.active = true;
+  const token = ++W.token;
+  renderWatchlist(); renderAlerts();
+  try {
+    applyWlData(await api('wl_list'));
+  } catch (err) { reportError(err); return; }
+  if (token !== W.token) return;
+  renderWatchlist(); renderAlerts(); wlUpdatePrices();
+  wlOpenSockets(token); wlFetchPrices(token); wlLoadSparks(token); wlUpdateLive();
+  W.poll = setInterval(() => { if (W.active && W.items.length && !wlAllWsOk()) wlFetchPrices(W.token); }, 5000);
+  W.alertTimer = setInterval(() => { if (W.active) wlRefreshAlerts(); }, 60000);
+}
+
+function wlStop() {
+  W.active = false;
+  W.token++;
+  ['spot', 'perp'].forEach(m => { if (W.ws[m]) { W.ws[m].close(); W.ws[m] = null; } W.wsOk[m] = false; });
+  if (W.poll) { clearInterval(W.poll); W.poll = null; }
+  if (W.alertTimer) { clearInterval(W.alertTimer); W.alertTimer = null; }
+  if (W.updTimer) { clearTimeout(W.updTimer); W.updTimer = null; }
+}
+
+function wlRefreshStreams() {
+  const token = ++W.token;
+  wlOpenSockets(token); wlFetchPrices(token); wlLoadSparks(token); wlUpdateLive();
+}
+
+async function wlRefreshAlerts() {
+  try { applyWlData(await api('wl_list')); renderAlerts(); renderWatchlist(); wlUpdatePrices(); }
+  catch (err) { /* abaikan: refresh latar belakang */ }
+}
+
+function wlOpenSockets(token) {
+  ['spot', 'perp'].forEach(m => {
+    if (W.ws[m]) { W.ws[m].close(); W.ws[m] = null; }
+    W.wsOk[m] = false;
+    const streams = W.items.filter(i => i.market === m).map(i => i.symbol.toLowerCase() + '@miniTicker');
+    if (!streams.length) return;
+    const host = m === 'perp' ? 'wss://fstream.binance.com/stream?streams=' : 'wss://stream.binance.com:9443/stream?streams=';
+    W.ws[m] = createTickerSocket(() => host + streams.join('/'), msg => {
+      const d = msg && msg.data;
+      if (token !== W.token || !d || d.c === undefined) return;
+      W.prices[wlKey(m, d.s)] = { c: +d.c, o: +d.o };
+      wlScheduleUpdate();
+    }, ok => { if (token === W.token) { W.wsOk[m] = ok; wlUpdateLive(); } });
+  });
+}
+
+function wlScheduleUpdate() {
+  if (W.updTimer) return;
+  W.updTimer = setTimeout(() => { W.updTimer = null; if (W.active) wlUpdatePrices(); }, 400);
+}
+
+async function wlFetchPrices(token) {
+  for (const m of ['spot', 'perp']) {
+    const syms = W.items.filter(i => i.market === m).map(i => i.symbol);
+    if (!syms.length) continue;
+    try {
+      let rows;
+      if (m === 'spot') {
+        try { rows = (await bnGetAny('spot', '/ticker/24hr', { symbols: JSON.stringify(syms) })).data; }
+        catch (e) {
+          rows = (await Promise.all(syms.map(s => bnGetAny('spot', '/ticker/24hr', { symbol: s }).then(r => r.data).catch(() => null)))).filter(Boolean);
+        }
+      } else {
+        rows = (await bnGetAny('perp', '/ticker/24hr', {})).data.filter(x => syms.indexOf(x.symbol) >= 0);
+      }
+      if (token !== W.token) return;
+      rows.forEach(x => { W.prices[wlKey(m, x.symbol)] = { c: +x.lastPrice, o: +x.openPrice }; });
+    } catch (e) { /* abaikan: WebSocket/polling berikutnya */ }
+  }
+  if (token === W.token) wlUpdatePrices();
+}
+
+async function wlLoadSparks(token) {
+  const todo = W.items.filter(i => { const k = wlKey(i.market, i.symbol); return !W.spark[k] || Date.now() - (W.sparkTs[k] || 0) > 600000; });
+  let idx = 0;
+  const worker = async () => {
+    while (idx < todo.length) {
+      const it = todo[idx++];
+      try {
+        const r = await bnGetAny(it.market, '/klines', { symbol: it.symbol, interval: '4h', limit: 42 });
+        if (token !== W.token) return;
+        const k = wlKey(it.market, it.symbol);
+        W.spark[k] = r.data.map(x => +x[4]);
+        W.sparkTs[k] = Date.now();
+        wlUpdateSpark(k);
+      } catch (e) { /* abaikan */ }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+}
+
+function wlUpdateSpark(k) {
+  const el = document.querySelector('#wlRows .wl-spark[data-spark="' + k + '"]');
+  if (el) el.innerHTML = sparkSvg(W.spark[k]);
+}
+
+function wlUpdatePrices() {
+  document.querySelectorAll('#wlRows .wl-row').forEach(row => {
+    const p = W.prices[row.dataset.key];
+    if (!p) return;
+    row.querySelector('.wl-px').textContent = fmtPx(p.c);
+    const c = p.o > 0 ? (p.c / p.o - 1) * 100 : 0, ch = row.querySelector('.wl-ch');
+    ch.textContent = (c >= 0 ? '+' : '') + c.toFixed(2) + '%';
+    ch.className = 'wl-ch ' + (c >= 0 ? 'up' : 'dn');
+  });
+}
+
+function wlRow(it) {
+  const k = wlKey(it.market, it.symbol), base = baseOf(it.symbol), coin = coinBySymbol(base);
+  const hasAlert = W.alerts.some(a => a.symbol === it.symbol && a.market === it.market && a.status === 'active');
+  const logo = h('div', { class: 'wl-logo' });
+  logo.appendChild(logoImg({ name: base, logo: coin && coin.logo ? coin.logo : 'https://s3-symbol-logo.tradingview.com/crypto/XTVC' + base + '.svg' }, base));
+  const spark = h('div', { class: 'wl-spark', 'data-spark': k });
+  if (W.spark[k]) spark.innerHTML = sparkSvg(W.spark[k]);
+  return h('div', { class: 'wl-row', 'data-key': k, title: 'Buka di tab Chart', onclick: () => wlOpenChart(it) },
+    logo,
+    h('div', { class: 'wl-sym' }, base, h('small', { text: '/USDT' }), it.market === 'perp' ? h('span', { class: 'wl-tag', text: 'PERP' }) : null),
+    spark,
+    h('div', { class: 'wl-px', text: '-' }),
+    h('div', { class: 'wl-ch', text: '-' }),
+    h('button', { class: 'wl-icon' + (hasAlert ? ' on' : ''), type: 'button', title: 'Alert Telegram', 'aria-label': 'Alert ' + base, onclick: e => { e.stopPropagation(); openAlertModal(it); } }, h('i', { class: 'fas fa-bell' })),
+    h('button', { class: 'wl-icon', type: 'button', title: 'Hapus dari watchlist', 'aria-label': 'Hapus ' + base, onclick: e => { e.stopPropagation(); wlRemoveItem(it); } }, h('i', { class: 'fas fa-trash-alt' })));
+}
+
+function renderWatchlist() {
+  $('wlSub').textContent = W.items.length + ' koin · realtime Binance';
+  const chips = $('wlChips');
+  chips.innerHTML = '';
+  WL_FILTERS.forEach(f => chips.appendChild(h('button', { class: 'mk-chip' + (W.filter === f[0] ? ' active' : ''), type: 'button', text: f[1], onclick: () => { W.filter = f[0]; renderWatchlist(); wlUpdatePrices(); } })));
+  const box = $('wlRows');
+  box.innerHTML = '';
+  let items = W.items.slice();
+  if (W.filter === 'spot' || W.filter === 'perp') items = items.filter(i => i.market === W.filter);
+  if (W.filter === 'gainers' || W.filter === 'losers') {
+    const g = W.filter === 'gainers', chg = i => wlChange(wlKey(i.market, i.symbol));
+    items = items.filter(i => { const c = chg(i); return c !== null && (g ? c > 0 : c < 0); });
+    items.sort((a, b) => g ? chg(b) - chg(a) : chg(a) - chg(b));
+  }
+  if (!W.items.length) {
+    box.appendChild(h('div', { class: 'wl-empty' },
+      h('p', { text: 'Watchlist masih kosong. Tambahkan koin favorit untuk memantau harga realtime.' }),
+      h('div', { class: 'mk-quick' }, QUICK.map(c => h('button', { class: 'mk-chip', type: 'button', text: '+ ' + c, onclick: () => wlAddItem(c + 'USDT', 'spot') }))),
+      h('button', { class: 'btn', type: 'button', onclick: openAddCoin }, h('i', { class: 'fas fa-search' }), ' Cari koin lain')));
+  } else if (!items.length) {
+    box.appendChild(h('div', { class: 'wl-empty', text: 'Tidak ada koin yang cocok dengan filter ini.' }));
+  }
+  items.forEach(it => box.appendChild(wlRow(it)));
+}
+
+async function wlAddItem(symbol, market) {
+  try {
+    const d = await api('wl_add', { symbol: symbol, market: market });
+    W.items = d.watchlist;
+    renderWatchlist(); wlRefreshStreams();
+    return true;
+  } catch (err) { reportError(err); return false; }
+}
+
+async function wlRemoveItem(it) {
+  if (!confirm('Hapus ' + baseOf(it.symbol) + ' dari watchlist?')) return;
+  try {
+    const d = await api('wl_remove', { symbol: it.symbol, market: it.market });
+    W.items = d.watchlist;
+    renderWatchlist(); wlRefreshStreams();
+  } catch (err) { reportError(err); }
+}
+
+function wlOpenChart(it) {
+  M.pending = { s: it.symbol, m: it.market };
+  activateTab('market');
+}
+
+/* ---- tambah koin ---- */
+function parseSymbolRows(rows) {
+  return rows
+    .filter(x => /USDT$/.test(x.symbol) && x.symbol.indexOf('_') < 0 && Number(x.quoteVolume) > 0)
+    .map(x => {
+      const last = Number(x.lastPrice), open = Number(x.openPrice);
+      const ch = x.priceChangePercent !== undefined ? Number(x.priceChangePercent) : (open > 0 ? (last / open - 1) * 100 : 0);
+      return { symbol: x.symbol, base: x.symbol.slice(0, -4), price: last, change: ch, qv: Number(x.quoteVolume) };
+    })
+    .sort((a, b) => b.qv - a.qv);
+}
+
+async function wlSymbols(market) {
+  const c = W.listCache[market];
+  if (c && Date.now() - c.ts < 60000) return c.data;
+  const r = await bnGetAny(market, '/ticker/24hr', market === 'spot' ? { type: 'MINI' } : {});
+  if (r.market !== market) throw new Error('Binance Futures tidak dapat diakses dari jaringan ini');
+  if (!Array.isArray(r.data)) throw new Error('Daftar koin tidak valid');
+  const data = parseSymbolRows(r.data);
+  W.listCache[market] = { ts: Date.now(), data: data };
+  return data;
+}
+
+function openAddCoin() {
+  let market = 'spot', list = [];
+  const inp = h('input', { class: 'form-control', placeholder: 'Cari coin… (mis. SOL, PEPE, DOGE)', autocomplete: 'off', 'aria-label': 'Cari coin' });
+  const box = h('div', { class: 'mk-list' });
+  const segBtns = ['spot', 'perp'].map(m => h('button', { type: 'button', 'data-market': m, class: m === market ? 'active' : '', text: m === 'spot' ? 'Spot' : 'Perpetual', onclick: () => setMarket(m) }));
+
+  const render = () => {
+    box.innerHTML = '';
+    const q = inp.value.trim().toUpperCase().replace(/USDT$/, '');
+    let items = list;
+    if (q) {
+      const a = [], b = [];
+      list.forEach(x => { const i = x.base.indexOf(q); if (i === 0) a.push(x); else if (i > 0) b.push(x); });
+      items = a.concat(b);
+    }
+    items = items.slice(0, 60);
+    if (!items.length) { box.appendChild(h('div', { class: 'loading-text', text: 'Koin tidak ditemukan' })); return; }
+    items.forEach(x => {
+      const added = W.items.some(i => i.symbol === x.symbol && i.market === market);
+      const row = h('div', { class: 'mk-row' + (added ? ' sel' : ''), 'data-symbol': x.symbol },
+        h('span', null, h('b', { text: x.base }), h('small', { text: '/USDT' })),
+        h('span', { class: 'px', text: fmtPx(x.price) }),
+        h('span', { class: 'ch ' + (x.change >= 0 ? 'positive' : 'negative'), text: (x.change >= 0 ? '+' : '') + x.change.toFixed(2) + '%' }),
+        h('span', { style: 'width:20px;text-align:center', text: added ? '✓' : '+' }));
+      row.addEventListener('click', async () => {
+        if (added) return;
+        if (await wlAddItem(x.symbol, market)) { toast(x.base + ' ditambahkan', 'success'); render(); }
+      });
+      box.appendChild(row);
+    });
+  };
+  const setMarket = async m => {
+    market = m;
+    segBtns.forEach(b => b.classList.toggle('active', b.dataset.market === m));
+    box.innerHTML = '';
+    box.appendChild(h('div', { class: 'loading-text' }, h('span', { class: 'spinner' }), ' Memuat daftar koin...'));
+    try { list = await wlSymbols(m); if (market === m) render(); }
+    catch (err) { box.innerHTML = ''; box.appendChild(h('div', { class: 'loading-text', text: 'Gagal memuat daftar: ' + err.message })); }
+  };
+  inp.addEventListener('input', () => { if (list.length) render(); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = box.querySelector('.mk-row:not(.sel)'); if (r) r.click(); } });
+  openModal('Tambah ke Watchlist', h('div', null, h('div', { style: 'display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap' }, h('div', { class: 'mk-seg' }, segBtns), h('div', { style: 'flex:1;min-width:200px' }, inp)), box));
+  setMarket('spot');
+  inp.focus();
+}
+
+/* ---- alert ---- */
+function renderAlerts() {
+  const st = $('wlTgStatus');
+  st.innerHTML = '';
+  const tg = W.tg, eng = W.engine;
+  if (!tg.configured) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Bot Telegram belum dikonfigurasi oleh owner, alert belum bisa mengirim notifikasi.'));
+  else if (!tg.linked) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Telegram Anda belum terhubung, alert belum bisa dikirim. ', h('button', { class: 'btn btn-sm', type: 'button', text: 'Hubungkan sekarang', onclick: () => openProfile('telegram') })));
+  else st.appendChild(h('div', { class: 'wl-okline' }, h('i', { class: 'fas fa-check-circle' }), ' Telegram terhubung. Alert dikirim ke chat Anda.' + (eng.lastRun ? ' Pengecekan harga terakhir: ' + fmtDT(eng.lastRun) + '.' : '')));
+  const stale = !eng.lastRun || (Date.now() - new Date(eng.lastRun).getTime() > 5 * 60 * 1000);
+  if (tg.configured && stale) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-clock' }), ' Mesin alert belum aktif di server (owner: jalankan setupTrigger() di Apps Script).'));
+  else if (tg.configured && eng.error) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Pengecekan harga terakhir gagal: ' + eng.error));
+
+  const body = $('wlAlertBody');
+  body.innerHTML = '';
+  if (!W.alerts.length) { const r = body.insertRow(); const c = r.insertCell(0); c.colSpan = 6; c.textContent = 'Belum ada alert. Klik ikon lonceng di baris koin untuk membuat.'; return; }
+  W.alerts.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).forEach(a => {
+    const r = body.insertRow();
+    r.appendChild(td(baseOf(a.symbol) + '/USDT' + (a.market === 'perp' ? ' (Perp)' : '')));
+    r.appendChild(td(a.condition === 'above' ? 'Naik ke atas (≥)' : 'Turun ke bawah (≤)'));
+    r.appendChild(td(fmtPx(a.target)));
+    const st2 = document.createElement('td');
+    const sp = h('span', { class: a.status === 'active' ? 'badge-buy' : 'badge-sell', text: a.status === 'active' ? 'AKTIF' : 'TERPICU' });
+    st2.appendChild(sp);
+    if (a.status === 'triggered') st2.appendChild(document.createTextNode('  ' + (a.triggeredPrice !== null ? fmtPx(a.triggeredPrice) + ' · ' : '') + fmtDT(a.triggeredAt)));
+    r.appendChild(st2);
+    r.appendChild(td(fmtDT(a.createdAt)));
+    const ac = document.createElement('td');
+    ac.appendChild(h('button', { class: 'btn btn-danger btn-sm', type: 'button', title: 'Hapus alert', 'aria-label': 'Hapus alert', onclick: () => deleteAlert(a) }, h('i', { class: 'fas fa-trash-alt' })));
+    r.appendChild(ac);
+  });
+}
+
+async function deleteAlert(a) {
+  if (!confirm('Hapus alert ' + baseOf(a.symbol) + ' ini?')) return;
+  try { const d = await api('alert_delete', { id: a.id }); W.alerts = d.alerts; renderAlerts(); renderWatchlist(); wlUpdatePrices(); toast('Alert dihapus', 'success'); }
+  catch (err) { reportError(err); }
+}
+
+function openAlertModal(it) {
+  const base = baseOf(it.symbol), p = W.prices[wlKey(it.market, it.symbol)];
+  const box = h('div', null);
+  box.appendChild(h('p', { style: 'margin-bottom:14px;color:var(--text-secondary)', text: base + '/USDT' + (it.market === 'perp' ? ' (Perp)' : '') + (p ? ' · harga sekarang ' + fmtPx(p.c) + ' USDT' : '') }));
+  if (!W.tg.configured || !W.tg.linked) {
+    box.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }),
+      !W.tg.configured ? ' Bot Telegram belum dikonfigurasi owner.' : ' Telegram belum terhubung, alert tidak akan terkirim. ',
+      W.tg.configured ? h('button', { class: 'btn btn-sm', type: 'button', text: 'Hubungkan', onclick: () => openProfile('telegram') }) : null));
+  }
+  const cond = h('select', { class: 'form-control', 'aria-label': 'Kondisi alert' }, h('option', { value: 'above', text: 'Harga naik ke atas (≥ target)' }), h('option', { value: 'below', text: 'Harga turun ke bawah (≤ target)' }));
+  const target = h('input', { class: 'form-control', type: 'number', step: 'any', min: '0', placeholder: 'Target harga (USDT)', 'aria-label': 'Target harga' });
+  if (p) target.value = String(p.c);
+  const save = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-bell' }), ' Buat alert');
+  save.addEventListener('click', async () => {
+    const v = parseFloat(target.value);
+    if (!isFinite(v) || v <= 0) return toast('Target harga harus lebih dari 0', 'error');
+    setBusy(save, true);
+    try {
+      const d = await api('alert_add', { symbol: it.symbol, market: it.market, condition: cond.value, target: v });
+      W.alerts = d.alerts;
+      renderAlerts(); renderWatchlist(); wlUpdatePrices();
+      toast('Alert dibuat: dikirim ke Telegram saat harga tercapai', 'success');
+      closeModal();
+    } catch (err) { reportError(err); }
+    finally { setBusy(save, false); }
+  });
+  box.appendChild(h('div', { class: 'wl-fields' }, cond, target, save));
+  box.appendChild(h('p', { style: 'margin-top:14px;font-size:12px;color:var(--text-secondary)', text: 'Server mengecek harga tiap 1 menit (walau tab ditutup). Alert aktif sekali, setelah terpicu perlu dibuat ulang.' + (it.market === 'perp' ? ' Alert Perp memakai harga futures bila tersedia, jika tidak memakai harga spot.' : '') }));
+  openModal('Alert Harga ' + base, box);
+  target.focus();
+}
+
+/* ======================= PROFIL AKUN ======================= */
+async function openProfile(focus) {
+  openModal('Profil Akun', h('div', { class: 'loading-text' }, h('span', { class: 'spinner' }), ' Memuat profil...'));
+  let d;
+  try { d = await api('profile'); } catch (err) { closeModal(); reportError(err); return; }
+  const box = h('div', { class: 'wl-profile' });
+  $('modalBody').innerHTML = '';
+  $('modalBody').appendChild(box);
+  renderProfile(box, d.profile, focus);
+}
+
+function renderProfile(box, p, focus) {
+  box.innerHTML = '';
+  W.tg = p.telegram; W.engine = p.engine;
+  box.appendChild(h('h4', { text: 'Akun' }));
+  box.appendChild(h('div', { class: 'wl-grid' },
+    h('span', { text: 'Username' }), h('span', { text: p.username }),
+    h('span', { text: 'Role' }), h('span', null, roleBadgeEl(p.role)),
+    h('span', { text: 'Dibuat' }), h('span', { text: fmtDT(p.createdAt) }),
+    h('span', { text: 'Login terakhir' }), h('span', { text: fmtDT(p.lastLogin) })));
+
+  box.appendChild(h('h4', { text: 'Ganti Password' }));
+  const oldP = h('input', { class: 'form-control', type: 'password', placeholder: 'Password lama', autocomplete: 'current-password', 'aria-label': 'Password lama' });
+  const newP = h('input', { class: 'form-control', type: 'password', placeholder: 'Password baru (min. 6 karakter)', autocomplete: 'new-password', 'aria-label': 'Password baru' });
+  const conf = h('input', { class: 'form-control', type: 'password', placeholder: 'Ulangi password baru', autocomplete: 'new-password', 'aria-label': 'Ulangi password baru' });
+  const btn = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-key' }), ' Simpan password');
+  btn.addEventListener('click', async () => {
+    if (!oldP.value) return toast('Isi password lama', 'error');
+    if (newP.value.length < 6) return toast('Password baru minimal 6 karakter', 'error');
+    if (newP.value !== conf.value) return toast('Konfirmasi password tidak sama', 'error');
+    if (newP.value === oldP.value) return toast('Password baru harus berbeda dari yang lama', 'error');
+    setBusy(btn, true);
+    try {
+      await api('changePassword', { oldPassword: oldP.value, newPassword: newP.value });
+      oldP.value = ''; newP.value = ''; conf.value = '';
+      toast('Password berhasil diganti', 'success');
+    } catch (err) { reportError(err); }
+    finally { setBusy(btn, false); }
+  });
+  box.appendChild(h('div', { class: 'wl-fields' }, oldP, newP, conf, btn));
+
+  box.appendChild(h('h4', { id: 'profileTg', text: 'Notifikasi Telegram' }));
+  const tgBox = h('div', null);
+  box.appendChild(tgBox);
+  renderTgSection(tgBox);
+  if (focus === 'telegram') $('profileTg').scrollIntoView();
+}
+
+function renderTgSection(tgBox) {
+  tgBox.innerHTML = '';
+  const tg = W.tg;
+  const setTg = t => { W.tg = t; renderTgSection(tgBox); if (W.active) renderAlerts(); };
+  if (!tg.configured) { tgBox.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Bot Telegram belum dikonfigurasi oleh owner (lihat panduan Code_v3.gs).')); return; }
+  if (tg.linked) {
+    tgBox.appendChild(h('div', { class: 'wl-okline' }, h('i', { class: 'fas fa-check-circle' }), ' Telegram terhubung' + (tg.bot ? ' lewat @' + tg.bot : '') + '.'));
+    const test = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-paper-plane' }), ' Kirim pesan tes');
+    test.addEventListener('click', async () => { setBusy(test, true); try { await api('tg_test'); toast('Pesan tes terkirim ke Telegram', 'success'); } catch (err) { reportError(err); } finally { setBusy(test, false); } });
+    const un = h('button', { class: 'btn btn-danger', type: 'button' }, h('i', { class: 'fas fa-unlink' }), ' Putuskan');
+    un.addEventListener('click', async () => {
+      if (!confirm('Putuskan Telegram? Alert tidak akan terkirim sampai dihubungkan lagi.')) return;
+      try { const d = await api('tg_unlink'); setTg(d.telegram); toast('Telegram diputuskan', 'success'); } catch (err) { reportError(err); }
+    });
+    tgBox.appendChild(h('div', { class: 'wl-actions' }, test, un));
+    return;
+  }
+  tgBox.appendChild(h('p', { style: 'color:var(--text-secondary);font-size:14px;margin-bottom:6px', text: 'Hubungkan akun Telegram agar alert harga dari Watchlist terkirim ke chat Anda.' }));
+  const link = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fab fa-telegram' }), ' Hubungkan Telegram');
+  const area = h('div', null);
+  link.addEventListener('click', async () => {
+    setBusy(link, true);
+    try {
+      const d = await api('tg_link');
+      area.innerHTML = '';
+      area.appendChild(h('ol', { style: 'margin:12px 0 0 18px;font-size:14px;line-height:1.8' },
+        h('li', null, 'Buka bot: ', h('a', { class: 'wl-link', href: d.link.url, target: '_blank', rel: 'noopener', text: '@' + d.link.bot })),
+        h('li', { text: 'Tekan tombol START di Telegram (kode berlaku 10 menit).' }),
+        h('li', { text: 'Kembali ke sini lalu klik "Saya sudah klik Start".' })));
+      const chk = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-check' }), ' Saya sudah klik Start');
+      chk.addEventListener('click', async () => {
+        setBusy(chk, true);
+        try {
+          const r = await api('tg_check');
+          if (r.telegram.linked) { setTg(r.telegram); toast('Telegram berhasil terhubung', 'success'); }
+          else toast('Belum terdeteksi. Pastikan sudah menekan START, lalu coba lagi.', 'info');
+        } catch (err) { reportError(err); }
+        finally { setBusy(chk, false); }
+      });
+      area.appendChild(h('div', { class: 'wl-actions' }, chk));
+    } catch (err) { reportError(err); }
+    finally { setBusy(link, false); }
+  });
+  tgBox.appendChild(h('div', { class: 'wl-actions' }, link));
+  tgBox.appendChild(area);
+}
+
 /* ======================= ADMIN PANEL ======================= */
 const ADMIN = { users: [] };
 
 function activateTab(id) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
   document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === id));
+  if (id !== 'watchlist') wlStop();
+  if (id === 'watchlist') wlEnter();
   if (id !== 'market') marketStop();
   if (id !== 'rainbow') rainbowStop();
   if (id === 'dashboard') updateDashboard();
@@ -2288,7 +2817,7 @@ async function adminToggleRole(u) {
 }
 
 async function adminDelete(u) {
-  if (!confirm('HAPUS user "' + u.username + '" beserta ' + u.txCount + ' transaksinya? Tindakan ini permanen.')) return;
+  if (!confirm('HAPUS user "' + u.username + '" beserta ' + u.txCount + ' transaksi, watchlist, dan alertnya? Tindakan ini permanen.')) return;
   await adminDo('admin_deleteUser', { username: u.username }, 'User ' + u.username + ' dihapus');
 }
 
@@ -2412,6 +2941,9 @@ function init() {
 
   // Admin panel
   initMarketEvents();
+  $('currentUsername').addEventListener('click', () => openProfile());
+  $('wlAdd').addEventListener('click', openAddCoin);
+  $('wlTgBtn').addEventListener('click', () => openProfile('telegram'));
   $('adminRefresh').addEventListener('click', loadAdminUsers);
   $('adminForm').addEventListener('submit', onAdminAddUser);
   $('auditLoad').addEventListener('click', loadAudit);
