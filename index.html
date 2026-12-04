@@ -14,7 +14,8 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins','Segoe UI',Tahoma,sans-serif;background:#000;min-height:100vh;overflow-x:hidden}
+body{font-family:'Poppins','Segoe UI',Tahoma,sans-serif;background:#000;min-height:100vh;overflow-x:hidden;color:var(--text-primary);color-scheme:dark}
+body.light-theme{color-scheme:light}
 .hidden{display:none!important}
 
 /* ---------- Animations ---------- */
@@ -165,7 +166,7 @@ body.light-theme tfoot tr{background:rgba(224,224,224,.5)}
 .admin-actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .admin-actions .btn-sm{padding:7px 11px}
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:25px;width:760px;max-width:100%;max-height:85vh;overflow:auto;box-shadow:var(--shadow)}
+.modal{color:var(--text-primary);background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:25px;width:760px;max-width:100%;max-height:85vh;overflow:auto;box-shadow:var(--shadow)}
 .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
 .modal-header h3{font-size:20px}
 .mk-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
