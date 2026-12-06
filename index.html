@@ -265,61 +265,6 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
 @media(max-width:760px){.wl-spark{display:none}.wl-sym{width:110px}}
 @media(max-width:992px){.tabs{flex-direction:column;border-radius:var(--radius)}.form-row{flex-direction:column}}
 @media(max-width:768px){.price-content{flex-direction:column;align-items:stretch}.dashboard-price-display{width:100%;justify-content:center}}
-
-/* ===== v4 ===== */
-#loginPage{flex-direction:column;padding:24px 0 48px;overflow-y:auto}
-.floating-text{position:static!important;width:auto;margin-top:22px;animation:none}
-.forgot-link{display:block;margin:14px auto 0;background:none;border:0;color:#9db4ff;cursor:pointer;font-size:14px;text-decoration:underline}
-.forgot-box{margin-top:18px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
-.forgot-box .input-group{margin-bottom:12px}
-.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9db4ff;cursor:pointer;font-size:16px;padding:6px}
-.input-wrap{position:relative}
-.strength{height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:6px;overflow:hidden}
-.strength i{display:block;height:100%;width:0;background:#e53935;transition:width .25s,background .25s}
-.strength-label{font-size:12px;color:var(--text-secondary);margin-top:4px}
-.skeleton{position:relative;color:transparent!important;min-height:1em}
-.skeleton::after{content:'';position:absolute;inset:2px 0;border-radius:6px;background:linear-gradient(90deg,rgba(127,127,127,.15),rgba(127,127,127,.35),rgba(127,127,127,.15));background-size:200% 100%;animation:skel 1.2s infinite}
-@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.skel-row td{padding:10px 8px}
-.price-banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,169,77,.15);color:var(--warning);border:1px solid rgba(255,169,77,.4);border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
-.stale-badge{display:none;background:rgba(255,169,77,.2);color:var(--warning);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:8px}
-.stale-badge.on{display:inline-block}
-.tx-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.tx-toolbar .form-control{width:auto}
-.tx-toolbar input[type="search"]{flex:1;min-width:180px}
-.pagination{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--text-secondary)}
-.pagination button{padding:6px 12px}
-.field-preview{display:block;font-size:12px;color:var(--text-secondary);margin-top:4px;min-height:15px}
-.field-preview.bad{color:var(--danger)}
-.seg-toggle{display:inline-flex;border:1px solid var(--card-border);border-radius:10px;overflow:hidden}
-.seg-toggle button{background:transparent;border:0;color:var(--text-secondary);padding:8px 14px;cursor:pointer;font-weight:600}
-.seg-toggle button.active{background:var(--primary);color:#fff}
-.toast{display:flex;gap:12px;align-items:center}
-.toast button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;font-weight:700}
-.sortable{cursor:pointer;user-select:none}
-.sortable:hover{color:var(--primary)}
-.import-preview{margin-top:14px}
-.import-preview table{min-width:640px}
-.chart-note{font-size:13px;color:var(--text-secondary);margin-top:10px}
-.mk-live.bad i{background:#e53935;box-shadow:0 0 8px #e53935}
-.wl-pos{flex-basis:100%;font-size:13px;color:var(--text-secondary);padding:0 0 10px 52px}
-.wl-pos b{color:var(--text-primary)}
-.wl-pos.warn{color:var(--warning)}
-.wl-pos.danger{color:#f7525f;font-weight:700}
-.wl-row{flex-wrap:wrap}
-.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:768px){
-  #txTable{min-width:0}
-  #txTable thead{display:none}
-  #txTable tr{display:block;border:1px solid var(--card-border);border-radius:12px;margin-bottom:12px;padding:8px 12px}
-  #txTable td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:6px 0;text-align:right}
-  #txTable td::before{content:attr(data-label);font-weight:700;color:var(--text-secondary);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
-  #txTable tfoot tr{background:var(--soft)}
-  .tx-toolbar .form-control{width:100%}
-  .tx-toolbar input[type="search"]{flex:none;width:100%}
-  .pos-grid{grid-template-columns:1fr}
-}
-
 </style>
 </head>
 <body>
@@ -332,50 +277,19 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
   <div class="login-box">
     <div class="logo"><div class="logo-icon">🔐</div></div>
     <h1>CRYPTO PORTO</h1>
-    <p class="subtitle">Akses aman ke portofolio Anda</p>
+    <p class="subtitle">Secure Access to Your Portfolio</p>
     <div id="alertContainer"></div>
     <div class="input-group">
       <label for="username">USERNAME</label>
-      <input type="text" id="username" placeholder="Masukkan username" autocomplete="username">
+      <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
       <span class="input-icon">👤</span>
     </div>
     <div class="input-group">
       <label for="key">PASSWORD</label>
-      <div class="input-wrap">
-        <input type="password" id="key" placeholder="Masukkan password" autocomplete="current-password">
-        <button type="button" class="pw-toggle" id="pwToggle" title="Lihat password" aria-label="Lihat password"><i class="fas fa-eye"></i></button>
-      </div>
+      <input type="password" id="key" placeholder="Enter your secret key" autocomplete="current-password">
       <span class="input-icon">🔑</span>
     </div>
-    <button class="btn-login" id="loginBtn">AKSES PORTOFOLIO</button>
-    <button type="button" class="forgot-link" id="forgotLink">Lupa password?</button>
-    <div class="forgot-box hidden" id="forgotBox">
-      <div id="forgotStep1">
-        <div class="input-group">
-          <label for="forgotUser">USERNAME</label>
-          <input type="text" id="forgotUser" placeholder="Username akun Anda" autocomplete="username">
-        </div>
-        <button type="button" class="btn-login" id="forgotSendBtn">KIRIM KODE KE TELEGRAM</button>
-      </div>
-      <div id="forgotStep2" class="hidden">
-        <div class="input-group">
-          <label for="forgotCode">KODE 6 DIGIT DARI TELEGRAM</label>
-          <input type="text" id="forgotCode" placeholder="Contoh: 123456" inputmode="numeric" autocomplete="one-time-code">
-        </div>
-        <div class="input-group">
-          <label for="forgotNewPass">PASSWORD BARU (MIN. 10 KARAKTER)</label>
-          <input type="password" id="forgotNewPass" placeholder="Password baru" autocomplete="new-password">
-          <div class="strength"><i id="forgotStrengthBar"></i></div>
-          <div class="strength-label" id="forgotStrengthLabel"></div>
-        </div>
-        <div class="input-group">
-          <label for="forgotConfPass">ULANGI PASSWORD BARU</label>
-          <input type="password" id="forgotConfPass" placeholder="Ulangi password baru" autocomplete="new-password">
-        </div>
-        <button type="button" class="btn-login" id="forgotResetBtn">RESET PASSWORD</button>
-      </div>
-      <button type="button" class="forgot-link" id="forgotBackBtn">Kembali ke login</button>
-    </div>
+    <button class="btn-login" id="loginBtn">ACCESS PORTFOLIO</button>
   </div>
   <div class="floating-text">PORTO SECURITY SYSTEM • REAL-TIME ENCRYPTION</div>
 </div>
@@ -391,24 +305,24 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
       <div class="header-actions">
         <button id="currentUsername" class="username-container" type="button" title="Profil &amp; pengaturan akun"></button>
         <span id="roleBadge" class="role-badge hidden"></span>
-        <button class="theme-toggle" id="themeToggle" title="Ganti tema"><i class="fas fa-moon"></i></button>
-        <button class="btn btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button class="btn btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
       </div>
     </header>
 
     <div class="tabs">
-      <div class="tab" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transaksi</div>
-      <div class="tab active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</div>
+      <div class="tab active" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</div>
+      <div class="tab" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</div>
       <div class="tab" data-tab="watchlist"><i class="fas fa-star"></i> Watchlist</div>
-      <div class="tab" data-tab="market"><i class="fas fa-chart-area"></i> Grafik</div>
+      <div class="tab" data-tab="market"><i class="fas fa-chart-area"></i> Chart</div>
       <div class="tab" data-tab="rainbow"><i class="fas fa-rainbow"></i> Rainbow</div>
       <div class="tab hidden" id="adminTab" data-tab="admin"><i class="fas fa-user-shield"></i> Admin</div>
     </div>
 
     <!-- Transactions -->
-    <div id="transactions" class="tab-content">
+    <div id="transactions" class="tab-content active">
       <div class="price-card">
-        <div class="price-header"><h3><i class="fas fa-chart-line"></i> Pelacak Harga Koin</h3></div>
+        <div class="price-header"><h3><i class="fas fa-chart-line"></i> Coin Price Tracker</h3></div>
         <div class="price-content">
           <div class="currency-selector">
             <select id="currencySelector">
@@ -418,87 +332,62 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
               <option value="NOK">NOK (kr)</option>
             </select>
           </div>
-          <div class="coin-selector"><select id="priceCoinSelector"><option value="">Memuat koin...</option></select></div>
+          <div class="coin-selector"><select id="priceCoinSelector"><option value="">Loading coins...</option></select></div>
           <div class="coin-price-display">
-            <span class="price-label">Harga saat ini:</span>
-            <span id="priceDisplay" class="price-value">Pilih koin</span>
+            <span class="price-label">Current Price:</span>
+            <span id="priceDisplay" class="price-value">Select a coin</span>
             <span id="priceIndicator" class="price-indicator"></span>
             <span id="hourChange" class="hour-change"></span>
             <span id="apiStatus" class="api-status"></span>
-            <span id="priceUpdated" class="api-status"></span>
-            <span id="staleBadge" class="stale-badge">BASI</span>
           </div>
         </div>
-        <div id="priceBanner" class="price-banner hidden"><i class="fas fa-exclamation-triangle"></i><span id="priceBannerText"></span><button type="button" class="btn btn-sm" id="priceRetryBtn">Coba lagi</button></div>
       </div>
 
       <div class="form-section">
-        <h3><i class="fas fa-plus-circle"></i> <span id="txFormTitle">Tambah Transaksi</span></h3>
+        <h3><i class="fas fa-plus-circle"></i> Add Single Transaction</h3>
         <form id="transactionForm">
           <div class="form-row">
-            <div class="form-group"><label for="date">Tanggal &amp; Jam</label><input type="datetime-local" id="date" class="form-control" required></div>
-            <div class="form-group"><label for="coin">Koin</label><select id="coin" class="form-control" required><option value="">Memuat koin...</option></select></div>
-            <div class="form-group"><label for="type">Tipe</label><select id="type" class="form-control"><option value="buy">Beli</option><option value="sell">Jual</option></select></div>
+            <div class="form-group"><label for="date">Date</label><input type="date" id="date" class="form-control" required></div>
+            <div class="form-group"><label for="coin">Coin</label><select id="coin" class="form-control" required><option value="">Loading coins...</option></select></div>
+            <div class="form-group"><label for="type">Type</label><select id="type" class="form-control"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
           </div>
           <div class="form-row">
-            <div class="form-group"><label for="price">Harga (IDR)</label><input type="text" id="price" class="form-control" inputmode="decimal" placeholder="Contoh: 858.218.133" required><span class="field-preview" id="pricePreview"></span></div>
-            <div class="form-group">
-              <label>Mode input</label>
-              <div class="seg-toggle"><button type="button" id="modeNominal" class="active">Nominal</button><button type="button" id="modeQuantity">Quantity</button></div>
-            </div>
-            <div class="form-group" id="modalGroup"><label for="modalBeli">Nominal (IDR)</label><input type="text" id="modalBeli" class="form-control" inputmode="decimal" placeholder="Total nominal" required><span class="field-preview" id="modalPreview"></span></div>
-            <div class="form-group hidden" id="quantityGroup"><label for="quantity">Quantity (koin)</label><input type="text" id="quantity" class="form-control" inputmode="decimal" placeholder="Contoh: 0,05488026"><span class="field-preview" id="quantityPreview"></span></div>
-            <div class="form-group"><label for="fee">Fee (IDR, opsional)</label><input type="text" id="fee" class="form-control" inputmode="decimal" placeholder="0"><span class="field-preview" id="feePreview"></span></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group" style="align-self:flex-end"><button type="submit" class="btn" id="addBtn"><i class="fas fa-plus"></i> Tambah Transaksi</button></div>
-            <div class="form-group hidden" id="cancelEditGroup" style="align-self:flex-end"><button type="button" class="btn" id="cancelEditBtn"><i class="fas fa-times"></i> Batal Edit</button></div>
+            <div class="form-group"><label for="price">Price (IDR)</label><input type="number" id="price" class="form-control" step="any" min="0" placeholder="Price per coin" required></div>
+            <div class="form-group"><label for="modalBeli">Investment (IDR)</label><input type="number" id="modalBeli" class="form-control" step="any" min="0" placeholder="Total investment" required></div>
+            <div class="form-group" style="align-self:flex-end"><button type="submit" class="btn" id="addBtn"><i class="fas fa-plus"></i> Add Transaction</button></div>
           </div>
         </form>
       </div>
 
       <div class="form-section">
-        <h3><i class="fas fa-file-import"></i> Transaksi Batch &amp; Impor CSV</h3>
+        <h3><i class="fas fa-file-import"></i> Batch Transactions</h3>
         <form id="batchForm">
           <div class="form-group">
-            <label for="batchInput">Format: TANGGAL; KOIN; TIPE; HARGA; NOMINAL; FEE (fee opsional, 1 transaksi per baris). Nominal dalam <b id="batchCurrency">IDR</b>. Angka format Indonesia diterima (858.218.133 atau 62.534,5) maupun polos (858218133). Pemisah kolom: titik koma (;), tab, atau koma (bila angka tanpa koma desimal).</label>
-            <textarea id="batchInput" class="form-control" rows="5" placeholder="Contoh:&#10;2025-06-11;BTC;BUY;1782575000;7992748;5000&#10;2025-07-24T09:30;BTC;BUY;1926981000;5008273"></textarea>
+            <label for="batchInput">Format: DATE, COIN, TYPE, HARGA BELI, MODAL BELI (1 transaksi per baris). Nominal dalam <b id="batchCurrency">IDR</b>, tulis seperti dolar: 1782575000 atau 1782575000.50 (tanpa pemisah ribuan). Pemisah kolom: koma, titik koma (;) atau tab.</label>
+            <textarea id="batchInput" class="form-control" rows="5" placeholder="Contoh:&#10;2025-06-11,BTC,BUY,1782575000,7992748&#10;2025-07-24,BTC,BUY,1926981000,5008273"></textarea>
           </div>
           <div id="batchError" style="color:var(--danger);margin:15px 0;white-space:pre-line"></div>
-          <button type="submit" class="btn" id="batchBtn"><i class="fas fa-upload"></i> Tambah Transaksi Batch</button>
-          <button type="button" class="btn" id="batchTemplateBtn"><i class="fas fa-download"></i> Unduh Templat CSV</button>
-          <label class="btn" for="csvFile" style="cursor:pointer"><i class="fas fa-file-csv"></i> Impor File CSV</label>
-          <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" class="hidden">
-          <div id="importPreview" class="import-preview"></div>
+          <button type="submit" class="btn" id="batchBtn"><i class="fas fa-upload"></i> Add Batch Transactions</button>
         </form>
       </div>
 
       <div class="table-container">
         <div class="table-header">
-          <h2><i class="fas fa-table"></i> Riwayat Transaksi</h2>
-          <button id="exportCsvBtn" class="btn"><i class="fas fa-file-csv"></i> Ekspor CSV</button>
-          <button id="exportExcelBtn" class="btn"><i class="fas fa-file-excel"></i> Ekspor CSV (Excel)</button>
-          <button id="clearTransactions" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Hapus Semua</button>
-        </div>
-        <div class="tx-toolbar">
-          <input type="search" id="txSearch" class="form-control" placeholder="Cari koin atau tipe (mis. BTC, beli)..." aria-label="Cari transaksi">
-          <label>Dari <input type="date" id="txFrom" class="form-control"></label>
-          <label>Sampai <input type="date" id="txTo" class="form-control"></label>
-          <label>Per halaman <select id="txPerPage" class="form-control"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label>
+          <h2><i class="fas fa-table"></i> Transaction History</h2>
+          <button id="clearTransactions" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Clear All</button>
         </div>
         <table id="txTable">
           <thead>
-            <tr><th class="sortable" data-sort="date">Tanggal</th><th>Logo</th><th>Nama Koin</th><th>Kode</th><th>Tipe</th><th>Nominal</th><th>Harga</th><th>Kuantitas</th><th>Fee</th><th class="sortable" data-sort="value">Nilai Saat Ini</th><th>Profit %</th><th class="sortable" data-sort="pnl">P&amp;L</th><th>Aksi</th></tr>
+            <tr><th>DATE</th><th>LOGO</th><th>Coin Name</th><th>Code</th><th>Type</th><th>Investment</th><th>Price</th><th>Quantity</th><th>Current Value</th><th>Profit %</th><th>P&amp;L</th><th>Action</th></tr>
           </thead>
           <tbody id="transactionTable"></tbody>
           <tfoot>
             <tr>
-              <td colspan="9">TOTAL PORTOFOLIO (kepemilikan saat ini)</td>
-              <td id="totalValue">Memuat…</td><td></td><td id="totalPNLValue">Memuat…</td><td></td>
+              <td colspan="8">TOTAL PORTFOLIO (holdings saat ini)</td>
+              <td id="totalValue">Rp0</td><td></td><td id="totalPNLValue">Rp0</td><td></td>
             </tr>
           </tfoot>
         </table>
-        <div class="pagination" id="txPagination"></div>
       </div>
 
       <div class="form-section">
@@ -507,53 +396,41 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
     </div>
 
     <!-- Dashboard -->
-    <div id="dashboard" class="tab-content active">
+    <div id="dashboard" class="tab-content">
       <div class="dashboard-header">
-        <h1><i class="fas fa-chart-pie"></i> Dasbor Portofolio</h1>
+        <h1><i class="fas fa-chart-pie"></i> Portfolio Dashboard</h1>
         <div class="dashboard-price-display">
-          <span id="dashboardPriceValue">Memuat…</span>
+          <span id="dashboardPriceValue">Rp0</span>
           <span id="dashboardPriceIndicator" class="price-indicator"></span>
-          <span id="lastUpdated" class="api-status"></span>
-          <span id="staleBadgeDash" class="stale-badge">BASI</span>
         </div>
       </div>
       <div class="coin-selector-chips" id="coinSelector"></div>
-      <div class="cards-container" id="dashCards">
-        <div class="card"><h3><i class="fas fa-wallet"></i> Total Modal</h3><div id="totalInvestment" class="card-value">Memuat…</div><p class="card-description">Modal tersisa dari koin yang masih dipegang (termasuk fee beli)</p></div>
-        <div class="card"><h3><i class="fas fa-chart-bar"></i> Nilai Saat Ini</h3><div id="currentValue" class="card-value">Memuat…</div><p class="card-description">Nilai portofolio saat ini</p></div>
-        <div class="card"><h3><i class="fas fa-money-bill-wave"></i> Untung/Rugi Belum Terealisasi</h3><div id="profitLoss" class="card-value">Memuat…</div><p class="card-description">Unrealized P&amp;L sesudah fee</p></div>
-        <div class="card"><h3><i class="fas fa-hand-holding-usd"></i> P&amp;L Terealisasi</h3><div id="realizedPnl" class="card-value">Memuat…</div><p class="card-description">Hasil transaksi jual (average cost, sesudah fee)</p></div>
-        <div class="card"><h3><i class="fas fa-clock"></i> Perubahan 24 Jam</h3><div id="change24" class="card-value">Memuat…</div><p class="card-description" id="change24Desc">Dibanding snapshot kemarin</p></div>
-        <div class="card"><h3><i class="fas fa-percentage"></i> Persentase Untung/Rugi</h3><div id="profitPercentage" class="card-value">Memuat…</div><p class="card-description">Persentase untung/rugi dari modal</p></div>
-        <div class="card" id="bestCard"><h3><i class="fas fa-trophy"></i> Performa Terbaik</h3><div id="bestPerformer" class="card-value">-</div><p class="card-description">Koin dengan return tertinggi</p></div>
-        <div class="card" id="worstCard"><h3><i class="fas fa-arrow-trend-down"></i> Performa Terlemah</h3><div id="worstPerformer" class="card-value">-</div><p class="card-description">Koin dengan return terendah</p></div>
-        <div class="card"><h3><i class="fas fa-calculator"></i> Harga Rata-rata</h3><div id="averagePrice" class="card-value">-</div><p class="card-description">Rata-rata harga beli (pilih 1 koin)</p></div>
-      </div>
-      <div class="table-container">
-        <div class="table-header"><h2><i class="fas fa-coins"></i> P&amp;L per Aset</h2></div>
-        <table id="assetPnlTable" style="min-width:820px">
-          <thead><tr><th>Koin</th><th>Kuantitas</th><th>Harga Rata-rata</th><th>Harga Saat Ini</th><th>Nilai</th><th>P&amp;L (Rp)</th><th>P&amp;L %</th><th>Alokasi</th></tr></thead>
-          <tbody id="assetPnlBody"></tbody>
-        </table>
+      <div class="cards-container">
+        <div class="card"><h3><i class="fas fa-wallet"></i> Total Investment</h3><div id="totalInvestment" class="card-value">Rp0</div><p class="card-description">Modal dari koin yang masih dipegang</p></div>
+        <div class="card"><h3><i class="fas fa-chart-bar"></i> Current Value</h3><div id="currentValue" class="card-value">Rp0</div><p class="card-description">Nilai portfolio saat ini</p></div>
+        <div class="card"><h3><i class="fas fa-money-bill-wave"></i> Profit/Loss</h3><div id="profitLoss" class="card-value">Rp0</div><p class="card-description">Total unrealized P&amp;L</p></div>
+        <div class="card"><h3><i class="fas fa-trophy"></i> Best Performer</h3><div id="bestPerformer" class="card-value">-</div><p class="card-description">Koin dengan return tertinggi</p></div>
+        <div class="card"><h3><i class="fas fa-percentage"></i> Profit Percentage</h3><div id="profitPercentage" class="card-value">0%</div><p class="card-description">Persentase untung/rugi dari modal</p></div>
+        <div class="card"><h3><i class="fas fa-calculator"></i> Average Price</h3><div id="averagePrice" class="card-value">-</div><p class="card-description">Rata-rata harga beli (pilih 1 koin)</p></div>
       </div>
       <div class="chart-container">
         <div class="chart-header">
-          <h2><i class="fas fa-chart-line"></i> Kinerja Portofolio</h2>
+          <h2><i class="fas fa-chart-line"></i> Portfolio Performance</h2>
           <div class="chart-actions">
-            <button id="showValueChart" class="chart-btn active" data-chart="value">Nilai</button>
-            <button id="showInvestmentChart" class="chart-btn" data-chart="investment">Modal</button>
-            <button id="showHoldingsChart" class="chart-btn" data-chart="holdings">Kepemilikan</button>
+            <button id="showValueChart" class="chart-btn active" data-chart="value">Value</button>
+            <button id="showInvestmentChart" class="chart-btn" data-chart="investment">Investment</button>
+            <button id="showHoldingsChart" class="chart-btn" data-chart="holdings">Holdings</button>
           </div>
         </div>
         <div class="chart-box">
           <canvas id="performanceChart"></canvas>
-          <div id="chartPlaceholder" class="chart-placeholder"><h3>Belum ada data</h3><p>Tambahkan transaksi untuk melihat grafik kinerja</p></div><p class="chart-note" id="chartNote"></p>
+          <div id="chartPlaceholder" class="chart-placeholder"><h3>No data available</h3><p>Add transactions to see performance chart</p></div>
         </div>
       </div>
       <div class="table-container">
-        <div class="table-header"><h2><i class="fas fa-history"></i> Transaksi Terakhir</h2></div>
+        <div class="table-header"><h2><i class="fas fa-history"></i> Recent Transactions</h2></div>
         <table id="recentTransactions" style="min-width:700px">
-          <thead><tr><th>Tanggal</th><th>Koin</th><th>Tipe</th><th>Harga</th><th>Kuantitas</th><th>Nilai</th></tr></thead>
+          <thead><tr><th>Date</th><th>Coin</th><th>Type</th><th>Price</th><th>Amount</th><th>Value</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -563,7 +440,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
     <div id="watchlist" class="tab-content">
       <div class="wl-head">
         <div><div class="wl-title"><i class="fas fa-star"></i> Watchlist</div><div class="wl-sub" id="wlSub">-</div></div>
-        <span class="mk-live" id="wlLive"><i></i><span id="wlLiveText">Memuat…</span></span><button type="button" class="btn btn-sm hidden" id="wlRetry">Coba lagi</button>
+        <span class="mk-live" id="wlLive"><i></i><span id="wlLiveText">Menyambung…</span></span>
         <button class="btn" id="wlAdd"><i class="fas fa-plus"></i> Tambah koin</button>
       </div>
       <div class="wl-chips" id="wlChips"></div>
@@ -571,12 +448,11 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
       <div class="table-container">
         <div class="table-header">
           <h2><i class="fab fa-telegram"></i> Alert Telegram</h2>
-          <button class="btn" id="notifBtn"><i class="fas fa-bell"></i> Notifikasi Browser: Nonaktif</button>
           <button class="btn" id="wlTgBtn"><i class="fas fa-user-circle"></i> Pengaturan Telegram</button>
         </div>
         <div id="wlTgStatus"></div>
         <table style="min-width:760px">
-          <thead><tr><th>Koin</th><th>Jenis</th><th>Kondisi</th><th>Target</th><th>Berulang</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+          <thead><tr><th>Koin</th><th>Kondisi</th><th>Target (USDT)</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead>
           <tbody id="wlAlertBody"></tbody>
         </table>
       </div>
@@ -594,7 +470,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
         </div>
         <div class="mk-seg" id="mkMarketSeg"><button data-market="spot" class="active">Spot</button><button data-market="perp">Perpetual</button></div>
         <div class="mk-quick" id="mkQuick"></div>
-        <span class="mk-live" id="mkLive"><i></i><span id="mkLiveText">Memuat…</span></span>
+        <span class="mk-live" id="mkLive"><i></i><span id="mkLiveText">Menyambung…</span></span>
       </div>
       <div class="mk-layout">
         <div class="mk-main"><div id="tvChartBox" class="tv-box"></div></div>
@@ -614,14 +490,14 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
             <div class="mk-vol"><div>Volume (24j)<b id="mkVol">-</b></div><div style="text-align:right">Avg volume (30D)<b id="mkAvgVol">-</b></div></div>
             <div class="mk-bar"><span id="mkVolBar1" style="width:50%"></span><span id="mkVolBar2" style="width:50%"></span></div>
           </div>
-          <div class="mk-card"><h4>Kinerja</h4><div class="mk-perf" id="mkPerf"></div></div>
+          <div class="mk-card"><h4>Performance</h4><div class="mk-perf" id="mkPerf"></div></div>
           <div class="mk-card">
             <h4>Seasonals</h4>
             <div class="mk-season"><canvas id="mkSeasonCanvas"></canvas></div>
             <div class="mk-legend" id="mkSeasonLegend"></div>
           </div>
-          <div class="mk-card"><h4>Teknikal</h4><div class="tv-box mk-tech" id="tvTechBox"></div></div>
-          <div class="mk-card"><h4>Berita</h4><div class="tv-box mk-news" id="tvNewsBox"></div></div>
+          <div class="mk-card"><h4>Technicals</h4><div class="tv-box mk-tech" id="tvTechBox"></div></div>
+          <div class="mk-card"><h4>News</h4><div class="tv-box mk-news" id="tvNewsBox"></div></div>
         </aside>
       </div>
     </div>
@@ -637,7 +513,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
         </div>
       </div>
       <div class="cards-container">
-        <div class="card"><h3><i class="fab fa-bitcoin"></i> Harga BTC Realtime (USD)</h3><div id="rbPrice" class="card-value">-</div><p class="card-description" id="rbLive">Memuat…</p><p class="card-description" id="rbClosePrice"></p></div>
+        <div class="card"><h3><i class="fab fa-bitcoin"></i> Harga BTC (USD)</h3><div id="rbPrice" class="card-value">-</div><p class="card-description" id="rbLive">Menyambung…</p></div>
         <div class="card"><h3><i class="fas fa-layer-group"></i> Band Saat Ini</h3><div id="rbBand" class="card-value" style="font-size:22px">-</div><p class="card-description" id="rbBandId">-</p></div>
         <div class="card"><h3><i class="fas fa-bullseye"></i> Nilai Model (tengah)</h3><div id="rbModel" class="card-value">-</div><p class="card-description">Garis regresi logaritmik</p></div>
         <div class="card"><h3><i class="fas fa-percentage"></i> Posisi vs Model</h3><div id="rbDiff" class="card-value">-</div><p class="card-description" id="rbDays">-</p></div>
@@ -674,7 +550,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
         <form id="adminForm" autocomplete="off">
           <div class="form-row">
             <div class="form-group"><label for="adminNewUser">Username (3-30 karakter: huruf, angka, _ . -)</label><input type="text" id="adminNewUser" class="form-control" required></div>
-            <div class="form-group"><label for="adminNewPass">Password (min. 10 karakter)</label><input type="password" id="adminNewPass" class="form-control" autocomplete="new-password" required><div class="strength"><i id="adminStrengthBar"></i></div><div class="strength-label" id="adminStrengthLabel"></div></div>
+            <div class="form-group"><label for="adminNewPass">Password (min. 6 karakter)</label><input type="password" id="adminNewPass" class="form-control" autocomplete="new-password" required></div>
             <div class="form-group"><label for="adminRole">Role</label>
               <select id="adminRole" class="form-control"><option value="user">User</option><option value="admin">Admin (khusus owner)</option></select>
             </div>
@@ -704,7 +580,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
     </div>
 
     <footer class="app-footer">
-      <p>© 2025 Real-time PORTO Powered by Stev | Masuk sebagai: <span id="footerUsername" class="footer-username">Tamu</span></p>
+      <p>© 2025 Real-time PORTO Powered by Stev | Logged in as: <span id="footerUsername" class="footer-username">Guest</span></p>
     </footer>
   </div>
 </div>
@@ -752,32 +628,20 @@ const EXTRA_COINS = [
 
 /* ======================= STATE ======================= */
 const S = {
-  session: null, transactions: [], coins: [], snapshots: [],
+  session: null, transactions: [], coins: [],
   prices: {}, prevPrices: {}, tracker: {}, prevTracker: {}, changes: {},
   selectedCoin: '', trackerCoin: 'BTC', currency: 'IDR', chartType: 'value',
-  apiName: '-', apiState: 'live', priceBusy: false, timer: null, chart: null, fx: null,
-  txLoaded: false, snapLoaded: false, lastPriceAt: 0, priceRetry: 0, priceRetryTimer: null,
-  editingId: null, inputMode: 'nominal', snapshotSaving: false, staleTimer: null,
-  txFilter: { q: '', from: '', to: '', sort: 'date', dir: -1, page: 1, perPage: 25 }
+  apiName: '-', apiState: 'live', priceBusy: false, timer: null, chart: null, fx: null
 };
 const $ = id => document.getElementById(id);
 
 /* ======================= UTIL ======================= */
-function toast(msg, type, actionLabel, actionFn, timeoutMs) {
+function toast(msg, type) {
   const el = document.createElement('div');
   el.className = 'toast ' + (type || 'info');
-  const span = document.createElement('span');
-  span.textContent = msg;
-  el.appendChild(span);
-  if (actionLabel && actionFn) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = actionLabel;
-    b.addEventListener('click', () => { el.remove(); actionFn(); });
-    el.appendChild(b);
-  }
+  el.textContent = msg;
   $('toastBox').appendChild(el);
-  setTimeout(() => el.remove(), timeoutMs || 4500);
+  setTimeout(() => el.remove(), 4500);
 }
 
 function setBusy(btn, busy) {
@@ -793,7 +657,7 @@ function setBusy(btn, busy) {
 }
 
 const CURRENCY_SYMBOLS = { IDR:'Rp', USD:'$', EUR:'€', GBP:'£', JPY:'¥', AUD:'A$', CAD:'C$', CHF:'CHF ', SEK:'kr ', NOK:'kr ' };
-// v4: semua tampilan angka memakai format id-ID (titik ribuan, koma desimal) untuk semua mata uang.
+// Semua mata uang (termasuk IDR) memakai gaya yang sama dengan dolar: simbol + 1,234,567.89
 function fmtMoney(v, cur) {
   cur = cur || 'IDR';
   v = Number(v);
@@ -801,24 +665,8 @@ function fmtMoney(v, cur) {
   const abs = Math.abs(v);
   const base = cur === 'JPY' ? 0 : 2;
   const small = abs > 0 && abs < 1;
-  const num = new Intl.NumberFormat('id-ID', { minimumFractionDigits: small ? 0 : base, maximumFractionDigits: small ? 8 : base }).format(abs);
+  const num = new Intl.NumberFormat('en-US', { minimumFractionDigits: small ? 0 : base, maximumFractionDigits: small ? 8 : base }).format(abs);
   return (v < 0 ? '-' : '') + (CURRENCY_SYMBOLS[cur] || (cur + ' ')) + num;
-}
-function fmtQty(v) {
-  v = Number(v);
-  if (!isFinite(v)) return '-';
-  return v.toLocaleString('id-ID', { maximumFractionDigits: 8 });
-}
-function fmtPct(v, signed) {
-  v = Number(v);
-  if (!isFinite(v)) return '-';
-  const num = v.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return (signed && v >= 0 ? '+' : '') + num + '%';
-}
-function fmtClock(ts) {
-  if (!ts) return '-';
-  const d = new Date(ts);
-  return d.toLocaleTimeString('id-ID', { hour12: false });
 }
 // Faktor konversi IDR -> mata uang terpilih (data selalu disimpan dalam IDR)
 function fx() {
@@ -850,11 +698,9 @@ async function ensureRates() {
 }
 function syncCurrencyLabels() {
   const c = S.currency;
-  document.querySelector('label[for="price"]').textContent = 'Harga (' + c + ')';
-  document.querySelector('label[for="modalBeli"]').textContent = 'Nominal (' + c + ')';
-  document.querySelector('label[for="fee"]').textContent = 'Fee (' + c + ', opsional)';
+  document.querySelector('label[for="price"]').textContent = 'Price (' + c + ')';
+  document.querySelector('label[for="modalBeli"]').textContent = 'Investment (' + c + ')';
   $('batchCurrency').textContent = c;
-  updateInputPreviews();
 }
 
 function placeholderLogo(sym) {
@@ -890,14 +736,8 @@ function normalize(list) {
   return (Array.isArray(list) ? list : []).map(t => ({
     id: String(t.id), date: String(t.date), coin: String(t.coin).toUpperCase(),
     type: String(t.type).toLowerCase(), quantity: Number(t.quantity), price: Number(t.price),
-    modalBeli: Number(t.modalBeli), createdAt: String(t.createdAt || ''), fee: Number(t.fee || 0)
+    modalBeli: Number(t.modalBeli), createdAt: String(t.createdAt || '')
   })).filter(t => isFinite(t.quantity) && isFinite(t.price));
-}
-const txDateOnly = t => String(t.date).slice(0, 10);
-function nowLocalInputStr() {
-  const d = new Date();
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  return d.toISOString().slice(0, 16);
 }
 function filteredTx() {
   return S.selectedCoin ? S.transactions.filter(t => t.coin === S.selectedCoin) : S.transactions;
@@ -942,7 +782,7 @@ function showAlert(message, type) {
 async function handleLogin() {
   const username = $('username').value.trim();
   const key = $('key').value;
-  if (!username || !key) { showAlert('Isi username dan password terlebih dahulu!', 'error'); return; }
+  if (!username || !key) { showAlert('Please enter both username and key!', 'error'); return; }
   const btn = $('loginBtn');
   btn.disabled = true;
   btn.textContent = 'MEMERIKSA...';
@@ -951,8 +791,8 @@ async function handleLogin() {
     S.session = { token: d.token, username: d.username, role: d.role || 'user' };
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(S.session));
     btn.style.background = 'linear-gradient(135deg,#00ff88,#00ccff)';
-    btn.textContent = '✓ AKSES DIBERIKAN';
-    showAlert('Login berhasil! Mengalihkan...', 'success');
+    btn.textContent = '✓ ACCESS GRANTED';
+    showAlert('Authentication successful! Redirecting...', 'success');
     setTimeout(() => { resetLoginButton(); showPortfolio(); }, 800);
   } catch (err) {
     resetLoginButton();
@@ -962,18 +802,15 @@ async function handleLogin() {
 function resetLoginButton() {
   const btn = $('loginBtn');
   btn.disabled = false;
-  btn.textContent = 'AKSES PORTOFOLIO';
+  btn.textContent = 'ACCESS PORTFOLIO';
   btn.style.background = '';
 }
 
 function forceLogout(message) {
   if (S.timer) { clearInterval(S.timer); S.timer = null; }
-  if (S.staleTimer) { clearInterval(S.staleTimer); S.staleTimer = null; }
-  if (S.priceRetryTimer) { clearTimeout(S.priceRetryTimer); S.priceRetryTimer = null; }
   S.session = null;
   sessionStorage.removeItem(SESSION_KEY);
-  S.transactions = []; S.snapshots = []; S.txLoaded = false; S.snapLoaded = false; S.lastPriceAt = 0; S.editingId = null;
-  S.prices = {}; S.prevPrices = {}; S.tracker = {}; S.prevTracker = {}; S.changes = {};
+  S.transactions = []; S.prices = {}; S.prevPrices = {}; S.tracker = {}; S.prevTracker = {}; S.changes = {};
   S.selectedCoin = '';
   if (S.chart) { S.chart.destroy(); S.chart = null; }
   wlStop();
@@ -984,7 +821,7 @@ function forceLogout(message) {
   closeModal();
   $('adminTab').classList.add('hidden');
   $('roleBadge').className = 'role-badge hidden';
-  activateTab('dashboard');
+  activateTab('transactions');
   $('portfolioPage').classList.add('hidden');
   $('loginPage').classList.remove('hidden');
   $('username').value = '';
@@ -994,7 +831,7 @@ function forceLogout(message) {
 }
 
 async function handleLogout() {
-  if (!confirm('Yakin ingin keluar?')) return;
+  if (!confirm('Are you sure you want to logout?')) return;
   try { await api('logout'); } catch (e) { /* abaikan */ }
   forceLogout('');
 }
@@ -1019,12 +856,11 @@ async function showPortfolio() {
   }
   nameBox.appendChild(wrap);
 
-  $('date').value = nowLocalInputStr();
-  S.txLoaded = false;
-  updateTransactionTable();
-  updateDashboard();
+  $('date').value = todayStr();
+  const tb = $('transactionTable');
+  tb.innerHTML = '<tr><td colspan="12"><div class="loading-text"><span class="spinner"></span> Memuat data dari Google Sheets...</div></td></tr>';
 
-  await Promise.all([loadCoinList(), loadTransactions(), loadSnapshots(), ensureRates()]);
+  await Promise.all([loadCoinList(), loadTransactions(), ensureRates()]);
   if (!S.session) return;             // sesi habis saat memuat
   if (S.currency !== 'IDR' && !(S.fx && S.fx.rates && S.fx.rates[S.currency])) {
     S.currency = 'IDR'; $('currencySelector').value = 'IDR';
@@ -1033,20 +869,16 @@ async function showPortfolio() {
   syncCurrencyLabels();
   applyRole();
   renderAll();
-  activateTab('dashboard');
   await updatePrices();
 
   if (S.timer) clearInterval(S.timer);
   S.timer = setInterval(() => { if (!document.hidden && S.session) updatePrices(); }, REFRESH_MS);
-  if (S.staleTimer) clearInterval(S.staleTimer);
-  S.staleTimer = setInterval(updateStaleBadges, 5000);
 }
 
 async function loadTransactions() {
   try {
     const d = await api('list');
     S.transactions = normalize(d.transactions);
-    S.txError = '';
     if (d.role && S.session) {
       S.session.role = d.role;
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(S.session));
@@ -1054,36 +886,7 @@ async function loadTransactions() {
   } catch (err) {
     reportError(err);
     S.transactions = [];
-    S.txError = err.message || 'Gagal memuat transaksi';
   }
-  S.txLoaded = true;
-}
-
-async function loadSnapshots() {
-  try {
-    const d = await api('snapshot_list');
-    S.snapshots = Array.isArray(d.snapshots) ? d.snapshots : [];
-  } catch (err) {
-    S.snapshots = [];
-  }
-  S.snapLoaded = true;
-}
-
-async function maybeSaveTodaySnapshot() {
-  if (!S.session || !S.txLoaded || S.snapshotSaving) return;
-  const today = todayStr();
-  const key = 'porto_snap_' + S.session.username.toLowerCase() + '_' + today;
-  try { if (localStorage.getItem(key)) return; } catch (e) { /* abaikan */ }
-  const comp = computePortfolio(S.transactions, S.prices);
-  const missing = Object.keys(comp.coins).some(sym => comp.coins[sym].priceMissing);
-  if (missing) return;
-  S.snapshotSaving = true;
-  try {
-    const d = await api('snapshot_save', { date: today, totalValue: comp.totals.value, totalInvestment: comp.totals.investment });
-    S.snapshots = Array.isArray(d.snapshots) ? d.snapshots : S.snapshots;
-    try { localStorage.setItem(key, '1'); } catch (e) { /* abaikan */ }
-  } catch (err) { /* snapshot gagal tidak boleh mengganggu tampilan */ }
-  finally { S.snapshotSaving = false; }
 }
 
 function renderAll() {
@@ -1126,8 +929,8 @@ function populateCoinDropdowns() {
   const keepForm = cs.value;
   ps.innerHTML = ''; cs.innerHTML = '';
   const mk = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
-  ps.appendChild(mk('', 'Pilih koin'));
-  cs.appendChild(mk('', 'Pilih koin'));
+  ps.appendChild(mk('', 'Select Coin'));
+  cs.appendChild(mk('', 'Select Coin'));
   S.coins.forEach(c => {
     const t = c.name + ' (' + c.symbol + ')';
     ps.appendChild(mk(c.symbol, t));
@@ -1143,7 +946,7 @@ function updateCoinSelector() {
   box.innerHTML = '';
   const unique = [...new Set(S.transactions.map(t => t.coin))];
   if (S.selectedCoin && unique.indexOf(S.selectedCoin) === -1) S.selectedCoin = '';
-  if (!unique.length) { const p = document.createElement('p'); p.textContent = 'Belum ada koin di portofolio'; box.appendChild(p); return; }
+  if (!unique.length) { const p = document.createElement('p'); p.textContent = 'No coins in portfolio yet'; box.appendChild(p); return; }
 
   const addChip = (label, sym, coin, icon) => {
     const chip = document.createElement('div');
@@ -1154,327 +957,120 @@ function updateCoinSelector() {
     chip.addEventListener('click', () => { S.selectedCoin = sym; updateCoinSelector(); updateTransactionTable(); updateDashboard(); });
     box.appendChild(chip);
   };
-  addChip('Semua Koin', '', null, 'fas fa-coins');
+  addChip('All Coins', '', null, 'fas fa-coins');
   unique.forEach(sym => { const c = coinBySymbol(sym); addChip(c ? c.name + ' (' + sym + ')' : sym, sym, c); });
 }
 
 /* ======================= PERHITUNGAN ======================= */
-/* PORTO_COMPUTE_START */
-// Parser angka format Indonesia: menerima "1.234.567,89", "1234567.89", "62.534,5", "0,05488026".
-function parseNumberId(raw) {
-  if (typeof raw === 'number') return isFinite(raw) ? raw : NaN;
-  let s = String(raw == null ? '' : raw).trim().replace(/[\s ]/g, '');
-  if (!s) return NaN;
-  let neg = false;
-  if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
-  if (s.charAt(0) === '+') s = s.slice(1);
-  s = s.replace(/[^\d.,]/g, '');
-  if (!/\d/.test(s)) return NaN;
-  const dots = (s.match(/\./g) || []).length, commas = (s.match(/,/g) || []).length;
-  if (dots && commas) {
-    const dec = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',';
-    const thou = dec === '.' ? ',' : '.';
-    s = s.split(thou).join('').replace(dec, '.');
-  } else if (commas) {
-    s = commas > 1 ? s.replace(/,/g, '') : s.replace(',', '.');
-  } else if (dots) {
-    if (dots > 1) s = s.replace(/\./g, '');
-    else {
-      const parts = s.split('.');
-      // Satu titik dengan tepat 3 digit sesudahnya dan bagian depan 1-3 digit bukan nol:
-      // format ribuan Indonesia (mis. "1.234" = 1234). Selain itu titik desimal (mis. "1234567.89", "0.0548").
-      if (parts[1].length === 3 && parts[0].length >= 1 && parts[0].length <= 3 && parts[0] !== '0' && parts[0].charAt(0) !== '0') {
-        s = parts[0] + parts[1];
-      }
-    }
-  }
-  const n = parseFloat(s);
-  return isFinite(n) ? (neg ? -n : n) : NaN;
-}
-
-// P&L average-cost sesudah fee. prices: {SYM: harga IDR}. Return rincian per koin + total + hasil per transaksi.
-function computePortfolio(transactions, prices) {
-  prices = prices || {};
-  const sorted = (transactions || []).map((t, i) => ({ t: t, i: i })).sort((a, b) => {
-    const d = String(a.t.date).localeCompare(String(b.t.date));
-    if (d !== 0) return d;
-    const c = String(a.t.createdAt || '').localeCompare(String(b.t.createdAt || ''));
-    return c !== 0 ? c : a.i - b.i;
-  }).map(x => x.t);
-  const coins = {};
-  const byTx = {};
-  sorted.forEach(t => {
-    const sym = String(t.coin || '').toUpperCase();
-    const c = coins[sym] || (coins[sym] = { qty: 0, costExFee: 0, feeLeft: 0, realized: 0, buyQty: 0, buyPrincipal: 0 });
-    const q = Number(t.quantity), price = Number(t.price), fee = Number(t.fee || 0);
-    const principal = Number(t.modalBeli) > 0 ? Number(t.modalBeli) : q * price;
-    if (String(t.type).toLowerCase() === 'buy') {
-      c.qty += q;
-      c.costExFee += principal;
-      c.feeLeft += fee;
-      c.buyQty += q;
-      c.buyPrincipal += principal;
-      byTx[t.id] = { kind: 'buy' };
-    } else {
-      const matched = Math.min(q, c.qty);
-      let realized = principal - fee;
-      if (matched > 0 && c.qty > 0) {
-        const avg = c.costExFee / c.qty;
-        const feeAlloc = c.feeLeft * (matched / c.qty);
-        realized -= matched * avg + feeAlloc;
-        c.costExFee -= avg * matched;
-        c.feeLeft -= feeAlloc;
-        c.qty -= matched;
-        if (c.qty < 1e-12) { c.qty = 0; c.costExFee = 0; c.feeLeft = 0; }
-      }
-      c.realized += realized;
-      byTx[t.id] = { kind: 'sell', realized: realized };
-    }
-  });
-  const totals = { investment: 0, value: 0, unrealized: 0, realized: 0, pnlPct: 0 };
-  Object.keys(coins).forEach(sym => {
-    const c = coins[sym];
-    const price = prices[sym];
-    const hasPrice = typeof price === 'number' && isFinite(price);
-    c.costBasis = c.costExFee + c.feeLeft;
-    c.avgPrice = c.qty > 0 ? c.costExFee / c.qty : (c.buyQty > 0 ? c.buyPrincipal / c.buyQty : 0);
-    c.price = hasPrice ? price : null;
-    c.priceMissing = !hasPrice && c.qty > 0;
-    c.value = hasPrice ? c.qty * price : c.costBasis;
-    c.unrealized = c.value - c.costBasis;
-    c.pnlPct = c.costBasis > 0 ? c.unrealized / c.costBasis * 100 : 0;
-    totals.investment += c.costBasis;
-    totals.value += c.value;
-    totals.unrealized += c.unrealized;
-    totals.realized += c.realized;
-  });
-  Object.keys(coins).forEach(sym => {
-    coins[sym].allocation = totals.value > 0 ? coins[sym].value / totals.value * 100 : 0;
-  });
-  totals.pnlPct = totals.investment > 0 ? totals.unrealized / totals.investment * 100 : 0;
-  return { coins: coins, totals: totals, byTx: byTx };
-}
-
-// Harga likuidasi perkiraan posisi isolated. mmr = maintenance margin rate terhadap notional saat likuidasi.
-function liquidationPrice(side, entry, leverage, mmr) {
-  entry = Number(entry); leverage = Number(leverage);
-  mmr = mmr === undefined ? 0.005 : Number(mmr);
-  if (!(entry > 0) || !(leverage > 0) || !(mmr >= 0) || mmr >= 1) return NaN;
-  if (side === 'short') return entry * (1 + 1 / leverage) / (1 + mmr);
-  return entry * (1 - 1 / leverage) / (1 - mmr);
-}
-function liquidationDistancePct(side, entry, leverage, mmr, currentPrice) {
-  const liq = liquidationPrice(side, entry, leverage, mmr);
-  currentPrice = Number(currentPrice);
-  if (!isFinite(liq) || !(currentPrice > 0)) return NaN;
-  return side === 'short' ? (liq - currentPrice) / currentPrice * 100 : (currentPrice - liq) / currentPrice * 100;
-}
-if (typeof window !== 'undefined') window.__portoCompute = { computePortfolio: computePortfolio, parseNumberId: parseNumberId, liquidationPrice: liquidationPrice, liquidationDistancePct: liquidationDistancePct };
-/* PORTO_COMPUTE_END */
-
 function buildState(txs) {
-  const comp = computePortfolio(txs, S.prices);
   const s = {};
-  Object.keys(comp.coins).forEach(sym => {
-    const c = comp.coins[sym];
-    s[sym] = { bought: c.buyQty, sold: c.buyQty - c.qty, invested: c.buyPrincipal, proceeds: 0 };
+  txs.forEach(t => {
+    const c = s[t.coin] || (s[t.coin] = { bought: 0, sold: 0, invested: 0, proceeds: 0 });
+    if (t.type === 'buy') { c.bought += t.quantity; c.invested += t.quantity * t.price; }
+    else { c.sold += t.quantity; c.proceeds += t.quantity * t.price; }
   });
   return s;
 }
 function metrics(sym, c) {
-  const comp = computePortfolio(filteredTx(), S.prices);
-  const cc = comp.coins[sym];
-  if (!cc) return { holdings: 0, avg: 0, cost: 0, value: 0, pnl: 0 };
-  return { holdings: cc.qty, avg: cc.avgPrice, cost: cc.costBasis, value: cc.value, pnl: cc.unrealized };
+  let holdings = c.bought - c.sold;
+  if (holdings < 1e-12) holdings = 0;
+  const avg = c.bought > 0 ? c.invested / c.bought : 0;
+  const cost = holdings * avg;
+  const price = S.prices[sym];
+  const value = (typeof price === 'number') ? holdings * price : cost;
+  return { holdings: holdings, avg: avg, cost: cost, value: value, pnl: value - cost };
 }
 
 /* ======================= TABEL TRANSAKSI ======================= */
-function txRowMetrics(tx, comp) {
-  const price = S.prices[tx.coin];
-  const principal = tx.modalBeli > 0 ? tx.modalBeli : tx.quantity * tx.price;
-  if (tx.type === 'buy') {
-    const val = typeof price === 'number' ? tx.quantity * price : principal;
-    const pnl = val - principal - Number(tx.fee || 0);
-    const pct = principal > 0 ? pnl / principal * 100 : 0;
-    return { value: val, pnl: pnl, pct: pct };
-  }
-  const realized = comp && comp.byTx[tx.id] ? comp.byTx[tx.id].realized : 0;
-  return { value: principal, pnl: realized, pct: principal > 0 ? realized / principal * 100 : 0 };
-}
-
-function historyFiltered(txs) {
-  const f = S.txFilter;
-  let out = txs.slice();
-  if (f.q) {
-    const q = f.q.toLowerCase();
-    out = out.filter(t => {
-      const coin = coinBySymbol(t.coin);
-      const hay = (t.coin + ' ' + (coin ? coin.name : '') + ' ' + t.type + ' ' + (t.type === 'buy' ? 'beli' : 'jual')).toLowerCase();
-      return hay.indexOf(q) >= 0;
-    });
-  }
-  if (f.from) out = out.filter(t => txDateOnly(t) >= f.from);
-  if (f.to) out = out.filter(t => txDateOnly(t) <= f.to);
-  return out;
-}
-
 function updateTransactionTable() {
   const body = $('transactionTable');
   body.innerHTML = '';
-  if (!S.txLoaded) {
-    for (let i = 0; i < 3; i++) {
-      const r = body.insertRow();
-      r.className = 'skel-row';
-      const c = r.insertCell(0);
-      c.colSpan = 13;
-      c.innerHTML = '<span class="skeleton">Memuat transaksi…</span>';
-    }
-    return;
-  }
-  const coinTxs = filteredTx();
-  const comp = computePortfolio(coinTxs, S.prices);
-  const f = S.txFilter;
-  let rows = historyFiltered(coinTxs).map(tx => ({ tx: tx, m: txRowMetrics(tx, comp) }));
-  rows.sort((a, b) => {
-    let d = 0;
-    if (f.sort === 'value') d = a.m.value - b.m.value;
-    else if (f.sort === 'pnl') d = a.m.pnl - b.m.pnl;
-    else d = String(a.tx.date).localeCompare(String(b.tx.date)) || String(a.tx.createdAt).localeCompare(String(b.tx.createdAt));
-    return d * f.dir;
-  });
-  const totalPages = Math.max(1, Math.ceil(rows.length / f.perPage));
-  if (f.page > totalPages) f.page = totalPages;
-  const pageRows = rows.slice((f.page - 1) * f.perPage, f.page * f.perPage);
+  const txs = sortedDesc(filteredTx());
 
-  document.querySelectorAll('#txTable th.sortable').forEach(th => {
-    const base = th.dataset.sort === 'date' ? 'Tanggal' : (th.dataset.sort === 'value' ? 'Nilai Saat Ini' : 'P&L');
-    th.textContent = base + (f.sort === th.dataset.sort ? (f.dir === -1 ? ' ↓' : ' ↑') : '');
-  });
-
-  if (!rows.length) {
+  if (!txs.length) {
     const row = body.insertRow();
     const cell = row.insertCell(0);
-    cell.colSpan = 13;
-    if (S.txError) {
-      cell.textContent = 'Gagal memuat transaksi: ' + S.txError + ' ';
-      const rb = document.createElement('button');
-      rb.className = 'btn btn-sm'; rb.textContent = 'Coba lagi';
-      rb.addEventListener('click', async () => { S.txLoaded = false; updateTransactionTable(); await loadTransactions(); renderAll(); updatePrices(); });
-      cell.appendChild(rb);
-    } else {
-      cell.textContent = coinTxs.length ? 'Tidak ada transaksi yang cocok dengan pencarian/filter.' : 'Belum ada transaksi. Tambahkan transaksi untuk memulai.';
-    }
+    cell.colSpan = 12;
+    cell.textContent = 'Belum ada transaksi. Tambahkan transaksi untuk memulai.';
+    $('totalValue').textContent = fmtIDR(0);
+    $('totalPNLValue').textContent = fmtPnl(0);
+    $('totalPNLValue').className = 'positive';
+    return;
   }
 
-  pageRows.forEach(({ tx, m }) => {
+  txs.forEach(tx => {
     const coin = coinBySymbol(tx.coin);
+    const price = S.prices[tx.coin];
     const row = body.insertRow();
-    const add = (label, text, cls) => { const c = td(text, cls); c.dataset.label = label; row.appendChild(c); return c; };
-    add('Tanggal', String(tx.date).replace('T', ' '));
-    const lg = document.createElement('td'); lg.dataset.label = 'Logo'; lg.appendChild(logoImg(coin, tx.coin)); row.appendChild(lg);
-    add('Nama Koin', coin ? coin.name : tx.coin);
-    add('Kode', tx.coin);
-    const tt = document.createElement('td'); tt.dataset.label = 'Tipe';
-    const bd = document.createElement('span'); bd.className = tx.type === 'buy' ? 'badge-buy' : 'badge-sell'; bd.textContent = tx.type === 'buy' ? 'BELI' : 'JUAL';
+    row.appendChild(td(tx.date));
+    const lg = document.createElement('td'); lg.appendChild(logoImg(coin, tx.coin)); row.appendChild(lg);
+    row.appendChild(td(coin ? coin.name : tx.coin));
+    row.appendChild(td(tx.coin));
+    const tt = document.createElement('td');
+    const bd = document.createElement('span'); bd.className = tx.type === 'buy' ? 'badge-buy' : 'badge-sell'; bd.textContent = tx.type.toUpperCase();
     tt.appendChild(bd); row.appendChild(tt);
-    add('Nominal', fmtIDR(tx.modalBeli > 0 ? tx.modalBeli : tx.quantity * tx.price));
-    add('Harga', fmtIDR(tx.price));
-    add('Kuantitas', fmtQty(tx.quantity));
-    add('Fee', Number(tx.fee || 0) > 0 ? fmtIDR(tx.fee) : '-');
-    add('Nilai Saat Ini', fmtIDR(m.value));
-    add('Profit %', fmtPct(m.pct), m.pnl < 0 ? 'negative' : 'positive');
-    add('P&L', fmtPnl(m.pnl), m.pnl < 0 ? 'negative' : 'positive');
-    const act = document.createElement('td'); act.dataset.label = 'Aksi';
-    const edit = document.createElement('button');
-    edit.className = 'btn btn-sm';
-    edit.dataset.edit = tx.id;
-    edit.title = 'Edit transaksi';
-    edit.innerHTML = '<i class="fas fa-pen"></i>';
+    row.appendChild(td(fmtIDR(tx.quantity * tx.price)));
+    row.appendChild(td(fmtIDR(tx.price)));
+    row.appendChild(td(tx.quantity.toLocaleString('en-US', { maximumFractionDigits: 8 })));
+
+    if (tx.type === 'buy' && typeof price === 'number') {
+      const val = tx.quantity * price;
+      const pnl = val - tx.quantity * tx.price;
+      const pct = tx.price > 0 ? ((price - tx.price) / tx.price * 100) : 0;
+      row.appendChild(td(fmtIDR(val)));
+      row.appendChild(td(pct.toFixed(2) + '%', pnl < 0 ? 'negative' : 'positive'));
+      row.appendChild(td(fmtPnl(pnl), pnl < 0 ? 'negative' : 'positive'));
+    } else {
+      row.appendChild(td('-')); row.appendChild(td('-')); row.appendChild(td('-'));
+    }
+    const act = document.createElement('td');
     const del = document.createElement('button');
     del.className = 'btn btn-danger btn-sm';
-    del.dataset.del = tx.id;
-    del.title = 'Hapus transaksi (bisa di-undo)';
+    del.dataset.id = tx.id;
+    del.title = 'Hapus transaksi';
     del.innerHTML = '<i class="fas fa-trash-alt"></i>';
-    act.appendChild(edit); act.appendChild(del); row.appendChild(act);
+    act.appendChild(del); row.appendChild(act);
   });
 
-  $('totalValue').textContent = fmtIDR(comp.totals.value);
-  $('totalPNLValue').textContent = fmtPnl(comp.totals.unrealized);
-  $('totalPNLValue').className = comp.totals.unrealized < 0 ? 'negative' : 'positive';
-
-  const pg = $('txPagination');
-  pg.innerHTML = '';
-  const info = document.createElement('span');
-  info.textContent = rows.length ? ('Menampilkan ' + ((f.page - 1) * f.perPage + 1) + '–' + Math.min(rows.length, f.page * f.perPage) + ' dari ' + rows.length + ' transaksi') : 'Tidak ada transaksi';
-  pg.appendChild(info);
-  if (totalPages > 1) {
-    const prev = document.createElement('button'); prev.className = 'btn btn-sm'; prev.textContent = '‹ Sebelumnya'; prev.disabled = f.page <= 1;
-    prev.addEventListener('click', () => { f.page--; updateTransactionTable(); });
-    const next = document.createElement('button'); next.className = 'btn btn-sm'; next.textContent = 'Berikutnya ›'; next.disabled = f.page >= totalPages;
-    next.addEventListener('click', () => { f.page++; updateTransactionTable(); });
-    const lbl = document.createElement('span'); lbl.textContent = 'Halaman ' + f.page + ' / ' + totalPages;
-    pg.appendChild(prev); pg.appendChild(lbl); pg.appendChild(next);
-  }
+  const st = buildState(txs);
+  let totalValue = 0, totalPnl = 0;
+  Object.keys(st).forEach(sym => { const m = metrics(sym, st[sym]); totalValue += m.value; totalPnl += m.pnl; });
+  $('totalValue').textContent = fmtIDR(totalValue);
+  $('totalPNLValue').textContent = fmtPnl(totalPnl);
+  $('totalPNLValue').className = totalPnl < 0 ? 'negative' : 'positive';
 }
 
 /* ======================= DASHBOARD ======================= */
 function updateDashboard() {
-  if (!S.txLoaded) {
-    ['totalInvestment', 'currentValue', 'profitLoss', 'realizedPnl', 'change24', 'profitPercentage', 'dashboardPriceValue'].forEach(id => { const el = $(id); if (el) el.textContent = 'Memuat…'; });
-    return;
-  }
   const txs = filteredTx();
-  const comp = computePortfolio(txs, S.prices);
-  const allComp = computePortfolio(S.transactions, S.prices);
-  const cost = comp.totals.investment, value = comp.totals.value, pnl = comp.totals.unrealized;
+  const st = buildState(txs);
+  let cost = 0, value = 0, best = null;
+  Object.keys(st).forEach(sym => {
+    const m = metrics(sym, st[sym]);
+    cost += m.cost; value += m.value;
+    if (m.holdings > 0 && m.cost > 0 && typeof S.prices[sym] === 'number') {
+      const pct = m.pnl / m.cost * 100;
+      if (!best || pct > best.pct) best = { sym: sym, pct: pct };
+    }
+  });
+  const pnl = value - cost;
 
   $('totalInvestment').textContent = fmtIDR(cost);
   $('currentValue').textContent = fmtIDR(value);
   $('profitLoss').textContent = fmtPnl(pnl);
   $('profitLoss').className = 'card-value ' + (pnl < 0 ? 'negative' : 'positive');
-  $('realizedPnl').textContent = fmtPnl(comp.totals.realized);
-  $('realizedPnl').className = 'card-value ' + (comp.totals.realized < 0 ? 'negative' : 'positive');
-  $('profitPercentage').textContent = fmtPct(comp.totals.pnlPct);
+  $('profitPercentage').textContent = (cost > 0 ? pnl / cost * 100 : 0).toFixed(2) + '%';
 
-  // Perubahan 24 jam dari snapshot sebelum hari ini (portofolio keseluruhan)
-  const today = todayStr();
-  const prevSnap = S.snapshots.filter(sn => sn.date < today).slice(-1)[0];
-  const c24 = $('change24'), c24d = $('change24Desc');
-  if (prevSnap && prevSnap.totalValue > 0) {
-    const diff = allComp.totals.value - prevSnap.totalValue;
-    const pct = diff / prevSnap.totalValue * 100;
-    c24.textContent = fmtPnl(diff) + ' (' + fmtPct(pct, true) + ')';
-    c24.className = 'card-value ' + (diff < 0 ? 'negative' : 'positive');
-    c24d.textContent = 'Dibanding snapshot ' + prevSnap.date + ' (' + fmtIDR(prevSnap.totalValue) + ')';
-  } else {
-    c24.textContent = '—';
-    c24.className = 'card-value';
-    c24d.textContent = 'Snapshot kemarin belum tersedia; snapshot pertama tersimpan hari ini.';
-  }
-
-  const held = Object.keys(comp.coins).filter(sym => comp.coins[sym].qty > 0 && comp.coins[sym].costBasis > 0 && comp.coins[sym].price !== null);
-  let best = null, worst = null;
-  held.forEach(sym => {
-    const pct = comp.coins[sym].pnlPct;
-    if (!best || pct > best.pct) best = { sym: sym, pct: pct };
-    if (!worst || pct < worst.pct) worst = { sym: sym, pct: pct };
-  });
-  const showPerf = held.length >= 2;
-  $('bestCard').style.display = showPerf ? '' : 'none';
-  $('worstCard').style.display = showPerf ? '' : 'none';
-  const fillPerf = (id, item) => {
-    const el = $(id);
-    el.innerHTML = '';
-    if (!item) { el.textContent = '-'; return; }
-    el.appendChild(logoImg(coinBySymbol(item.sym), item.sym));
-    el.appendChild(document.createTextNode(item.sym + ': ' + fmtPct(item.pct, true)));
-  };
-  fillPerf('bestPerformer', best);
-  fillPerf('worstPerformer', worst);
+  const bp = $('bestPerformer');
+  bp.innerHTML = '';
+  if (best) {
+    bp.appendChild(logoImg(coinBySymbol(best.sym), best.sym));
+    bp.appendChild(document.createTextNode(best.sym + ': ' + best.pct.toFixed(2) + '%'));
+  } else bp.textContent = '-';
 
   let avg = '-';
-  if (S.selectedCoin && comp.coins[S.selectedCoin] && comp.coins[S.selectedCoin].avgPrice > 0) {
-    avg = fmtIDR(comp.coins[S.selectedCoin].avgPrice);
+  if (S.selectedCoin && st[S.selectedCoin] && st[S.selectedCoin].bought > 0) {
+    avg = fmtIDR(st[S.selectedCoin].invested / st[S.selectedCoin].bought);
   }
   $('averagePrice').textContent = avg;
 
@@ -1482,42 +1078,9 @@ function updateDashboard() {
   const ind = $('dashboardPriceIndicator');
   ind.textContent = pnl >= 0 ? '↑' : '↓';
   ind.className = 'price-indicator ' + (pnl >= 0 ? 'positive' : 'negative');
-  updateStaleBadges();
-
-  // Tabel P&L per aset
-  const ab = $('assetPnlBody');
-  ab.innerHTML = '';
-  const syms = Object.keys(comp.coins).filter(sym => comp.coins[sym].qty > 0 || comp.coins[sym].realized !== 0)
-    .sort((a, b) => comp.coins[b].value - comp.coins[a].value);
-  if (!syms.length) {
-    const r = ab.insertRow(); const c = r.insertCell(0); c.colSpan = 8; c.textContent = 'Belum ada aset.';
-  }
-  syms.forEach(sym => {
-    const c = comp.coins[sym];
-    const r = ab.insertRow();
-    const cc = document.createElement('td');
-    cc.appendChild(logoImg(coinBySymbol(sym), sym));
-    cc.appendChild(document.createTextNode(' ' + sym));
-    r.appendChild(cc);
-    r.appendChild(td(fmtQty(c.qty)));
-    r.appendChild(td(c.avgPrice > 0 ? fmtIDR(c.avgPrice) : '-'));
-    r.appendChild(td(c.price !== null ? fmtIDR(c.price) : 'Harga belum tersedia'));
-    r.appendChild(td(fmtIDR(c.value)));
-    r.appendChild(td(fmtPnl(c.unrealized), c.unrealized < 0 ? 'negative' : 'positive'));
-    r.appendChild(td(fmtPct(c.pnlPct, true), c.unrealized < 0 ? 'negative' : 'positive'));
-    r.appendChild(td(fmtPct(c.allocation)));
-  });
 
   updateRecent(txs);
   renderChart(txs);
-}
-
-function updateStaleBadges() {
-  const stale = S.lastPriceAt > 0 && (Date.now() - S.lastPriceAt > 2 * REFRESH_MS);
-  const txt = S.lastPriceAt ? 'Terakhir diperbarui ' + fmtClock(S.lastPriceAt) : '';
-  const pu = $('priceUpdated'); if (pu) pu.textContent = txt;
-  const lu = $('lastUpdated'); if (lu) lu.textContent = txt;
-  ['staleBadge', 'staleBadgeDash'].forEach(id => { const el = $(id); if (el) el.classList.toggle('on', stale); });
 }
 
 function updateRecent(txs) {
@@ -1525,89 +1088,71 @@ function updateRecent(txs) {
   body.innerHTML = '';
   const recent = sortedDesc(txs).slice(0, 5);
   if (!recent.length) {
-    const r = body.insertRow(); const c = r.insertCell(0); c.colSpan = 6; c.textContent = 'Belum ada transaksi'; return;
+    const r = body.insertRow(); const c = r.insertCell(0); c.colSpan = 6; c.textContent = 'No transactions yet'; return;
   }
   recent.forEach(tx => {
     const coin = coinBySymbol(tx.coin);
     const r = body.insertRow();
-    r.appendChild(td(String(tx.date).replace('T', ' ')));
+    r.appendChild(td(tx.date));
     const cc = document.createElement('td');
     cc.appendChild(logoImg(coin, tx.coin));
     cc.appendChild(document.createTextNode(' ' + tx.coin));
     r.appendChild(cc);
-    r.appendChild(td(tx.type === 'buy' ? 'BELI' : 'JUAL', tx.type === 'buy' ? 'positive' : 'negative'));
+    r.appendChild(td(tx.type.toUpperCase(), tx.type === 'buy' ? 'positive' : 'negative'));
     r.appendChild(td(fmtIDR(tx.price)));
-    r.appendChild(td(fmtQty(tx.quantity)));
-    r.appendChild(td(fmtIDR(tx.modalBeli > 0 ? tx.modalBeli : tx.quantity * tx.price)));
+    r.appendChild(td(tx.quantity.toFixed(6)));
+    r.appendChild(td(fmtIDR(tx.quantity * tx.price)));
   });
 }
 
 function renderChart(txs) {
-  const canvas = $('performanceChart'), ph = $('chartPlaceholder'), note = $('chartNote');
+  const canvas = $('performanceChart'), ph = $('chartPlaceholder');
   if (S.chart) { S.chart.destroy(); S.chart = null; }
-  if (!$('dashboard').classList.contains('active')) return;
-  const noData = () => { canvas.style.display = 'none'; ph.style.display = 'block'; if (note) note.textContent = ''; };
+  if (!$('dashboard').classList.contains('active')) return;   // render saat tab dashboard dibuka
+  const noData = () => { canvas.style.display = 'none'; ph.style.display = 'block'; };
   if (!txs.length || typeof Chart === 'undefined') return noData();
 
   const light = document.body.classList.contains('light-theme');
   const txt = light ? '#2a2b36' : '#e0e0e0';
   const grid = light ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.08)';
-  const comp = computePortfolio(txs, S.prices);
   let cfg;
 
   if (S.chartType === 'holdings') {
-    const labels = [], data = [];
-    Object.keys(comp.coins).forEach(sym => { const c = comp.coins[sym]; if (c.qty > 0 && c.value > 0) { labels.push(sym); data.push(c.value); } });
+    const st = buildState(txs), labels = [], data = [];
+    Object.keys(st).forEach(sym => { const m = metrics(sym, st[sym]); if (m.holdings > 0 && m.value > 0) { labels.push(sym); data.push(m.value); } });
     if (!data.length) return noData();
-    const total = data.reduce((a, b) => a + b, 0);
     const palette = ['#4361ee', '#4ecdc4', '#ff6b6b', '#ffa94d', '#b19eef', '#ffd700', '#2a9d8f', '#e76f51', '#8ecae6', '#c77dff'];
     cfg = {
       type: 'doughnut',
       data: { labels: labels, datasets: [{ data: data, backgroundColor: labels.map((_, i) => palette[i % palette.length]), borderWidth: 0 }] },
       options: {
         responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'right', labels: { color: txt, generateLabels: chart => chart.data.labels.map((l, i) => ({ text: l + ' ' + fmtPct(total > 0 ? data[i] / total * 100 : 0), fillStyle: palette[i % palette.length], strokeStyle: palette[i % palette.length], index: i })) } },
-          tooltip: { callbacks: { label: c => c.label + ': ' + fmtIDR(c.parsed) + ' (' + fmtPct(total > 0 ? c.parsed / total * 100 : 0) + ')' } }
-        }
+        plugins: { legend: { position: 'right', labels: { color: txt } }, tooltip: { callbacks: { label: c => c.label + ': ' + fmtIDR(c.parsed) } } }
       }
     };
-    if (note) note.textContent = '';
   } else {
-    const today = todayStr();
-    const labelSet = new Set(txs.map(txDateOnly));
-    S.snapshots.forEach(sn => labelSet.add(sn.date));
-    labelSet.add(today);
-    const labels = [...labelSet].sort();
-    const snapMap = {};
-    S.snapshots.forEach(sn => { snapMap[sn.date] = sn.totalValue; });
-    const iData = labels.map(d => computePortfolio(txs.filter(t => txDateOnly(t) <= d), {}).totals.investment);
-    const vData = labels.map(d => {
-      if (d === today) return comp.totals.value;
-      if (!S.selectedCoin && snapMap[d] !== undefined) return snapMap[d];
-      return null;
+    const dates = [...new Set(txs.map(t => t.date))].sort();
+    const vData = [], iData = [];
+    dates.forEach(d => {
+      const st = buildState(txs.filter(t => t.date <= d));
+      let v = 0, c = 0;
+      Object.keys(st).forEach(sym => { const m = metrics(sym, st[sym]); v += m.value; c += m.cost; });
+      vData.push(v); iData.push(c);
     });
     const ds = [];
-    if (S.chartType === 'value') {
-      ds.push({ label: 'Nilai Portofolio', data: vData, backgroundColor: 'rgba(78,205,196,.2)', borderColor: '#4ecdc4', borderWidth: 2, pointRadius: 3, tension: 0, spanGaps: true, fill: true });
-    }
-    ds.push({ label: 'Total Modal', data: iData, backgroundColor: 'rgba(255,107,107,.15)', borderColor: '#ff6b6b', borderWidth: 2, pointRadius: 3, tension: 0, stepped: true, fill: true });
+    if (S.chartType === 'value') ds.push({ label: 'Portfolio Value', data: vData, backgroundColor: 'rgba(78,205,196,.2)', borderColor: '#4ecdc4', borderWidth: 2, pointRadius: 4, tension: .3, fill: true });
+    ds.push({ label: 'Total Investment', data: iData, backgroundColor: 'rgba(255,107,107,.2)', borderColor: '#ff6b6b', borderWidth: 2, pointRadius: 4, tension: .3, fill: true });
     cfg = {
-      type: 'line', data: { labels: labels, datasets: ds },
+      type: 'line', data: { labels: dates, datasets: ds },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { ticks: { color: txt }, grid: { color: grid }, title: { display: true, text: 'Tanggal', color: txt } },
-          y: { ticks: { color: txt, callback: v => fmtIDR(v) }, grid: { color: grid }, title: { display: true, text: 'Nilai (' + S.currency + ')', color: txt } }
+          x: { ticks: { color: txt }, grid: { color: grid }, title: { display: true, text: 'Date', color: txt } },
+          y: { ticks: { color: txt, callback: v => fmtIDR(v) }, grid: { color: grid }, title: { display: true, text: 'Value (' + S.currency + ')', color: txt } }
         },
         plugins: { legend: { position: 'top', labels: { color: txt } }, tooltip: { callbacks: { label: c => (c.dataset.label || '') + ': ' + fmtIDR(c.parsed.y) } } }
       }
     };
-    if (note) {
-      note.textContent = S.selectedCoin
-        ? 'Garis modal berbentuk tangga dari transaksi. Nilai historis per koin belum tersedia, jadi garis nilai hanya titik hari ini.'
-        : 'Garis modal berbentuk tangga dari transaksi; garis nilai berasal dari snapshot harian dan titik terakhir adalah nilai realtime.';
-    }
   }
   canvas.style.display = 'block';
   ph.style.display = 'none';
@@ -1649,11 +1194,7 @@ async function fetchFromCoinGecko(list, cur) {
 }
 
 async function fetchFromBinance(list, cur) {
-  let tickers = null;
-  for (const u of ['https://api.binance.com/api/v3/ticker/price', 'https://data-api.binance.vision/api/v3/ticker/price']) {
-    try { tickers = await fetchJSON(u, 15000); if (Array.isArray(tickers)) break; } catch (e) { tickers = null; }
-  }
-  const res = await Promise.all([fetchJSON('https://open.er-api.com/v6/latest/USD'), Promise.resolve(tickers)]);
+  const res = await Promise.all([fetchJSON('https://open.er-api.com/v6/latest/USD'), fetchJSON('https://api.binance.com/api/v3/ticker/price', 15000)]);
   const rates = res[0] && res[0].rates, all = res[1];
   if (!rates || !rates.IDR || !Array.isArray(all)) throw new Error('data tidak lengkap');
   const usd = {};
@@ -1686,36 +1227,19 @@ async function updatePrices() {
         if (!result && a === 0) await new Promise(r => setTimeout(r, 1000));
       }
     }
-    if (!S.session || cur !== S.currency) return;
+    if (!S.session || cur !== S.currency) return;   // logout / ganti mata uang saat menunggu
 
-    const banner = $('priceBanner');
     if (result) {
       Object.keys(result.idr).forEach(sym => { S.prevPrices[sym] = S.prices[sym]; S.prices[sym] = result.idr[sym]; });
       Object.keys(result.sel).forEach(sym => { S.prevTracker[sym] = S.tracker[sym]; S.tracker[sym] = result.sel[sym]; });
       Object.keys(result.chg).forEach(sym => { S.changes[sym] = result.chg[sym]; });
       S.apiName = source; S.apiState = 'live';
-      S.lastPriceAt = Date.now();
-      S.priceRetry = 0;
-      if (banner) banner.classList.add('hidden');
-      const usd = btcUsdRealtime();
-      if (usd) rbSetPrice(usd);
-      maybeSaveTodaySnapshot();
     } else if (list.length) {
       S.apiName = 'Fallback'; S.apiState = 'fallback';
-      if (banner) {
-        $('priceBannerText').textContent = 'Harga gagal diperbarui dari CoinGecko dan Binance. Menampilkan data terakhir' +
-          (S.lastPriceAt ? ' pukul ' + fmtClock(S.lastPriceAt) : '') + '. Mencoba lagi otomatis…';
-        banner.classList.remove('hidden');
-      }
-      S.priceRetry++;
-      const delay = Math.min(5000 * Math.pow(2, S.priceRetry - 1), 60000);
-      if (S.priceRetryTimer) clearTimeout(S.priceRetryTimer);
-      S.priceRetryTimer = setTimeout(() => { if (S.session) updatePrices(); }, delay);
     }
     const st = $('apiStatus');
-    st.textContent = list.length ? 'Sumber: ' + S.apiName : '';
+    st.textContent = list.length ? 'via ' + S.apiName : '';
     st.className = 'api-status ' + S.apiState;
-    updateStaleBadges();
     updatePriceDisplay();
     updateTransactionTable();
     updateDashboard();
@@ -1728,16 +1252,10 @@ async function updatePrices() {
   }
 }
 
-function btcUsdRealtime() {
-  if (S.currency === 'USD' && typeof S.tracker.BTC === 'number') return S.tracker.BTC;
-  if (typeof S.prices.BTC === 'number' && S.fx && S.fx.rates && S.fx.rates.IDR) return S.prices.BTC / S.fx.rates.IDR;
-  return null;
-}
-
 function updatePriceDisplay() {
   const pd = $('priceDisplay'), pi = $('priceIndicator'), hc = $('hourChange');
   const sym = S.trackerCoin;
-  if (!sym) { pd.textContent = 'Pilih koin'; pi.textContent = ''; pi.className = 'price-indicator'; hc.textContent = ''; hc.className = 'hour-change'; return; }
+  if (!sym) { pd.textContent = 'Select a coin'; pi.textContent = ''; pi.className = 'price-indicator'; hc.textContent = ''; hc.className = 'hour-change'; return; }
   const cur = S.tracker[sym], prev = S.prevTracker[sym];
   if (typeof cur !== 'number') { pd.textContent = 'Memuat harga...'; pi.textContent = ''; hc.textContent = ''; hc.className = 'hour-change'; return; }
   pd.textContent = fmtMoney(cur, S.currency);
@@ -1750,94 +1268,24 @@ function updatePriceDisplay() {
 }
 
 /* ======================= AKSI DATA ======================= */
-function setInputMode(mode) {
-  S.inputMode = mode;
-  $('modeNominal').classList.toggle('active', mode === 'nominal');
-  $('modeQuantity').classList.toggle('active', mode === 'quantity');
-  $('modalGroup').classList.toggle('hidden', mode !== 'nominal');
-  $('quantityGroup').classList.toggle('hidden', mode !== 'quantity');
-  updateInputPreviews();
-}
-
-function updateInputPreviews() {
-  const price = parseNumberId($('price').value);
-  const modal = parseNumberId($('modalBeli').value);
-  const qty = parseNumberId($('quantity').value);
-  const fee = parseNumberId($('fee').value || '0');
-  const setPv = (id, txt, bad) => { const el = $(id); if (!el) return; el.textContent = txt; el.className = 'field-preview' + (bad ? ' bad' : ''); };
-  setPv('pricePreview', $('price').value.trim() === '' ? '' : (isFinite(price) && price > 0 ? '= ' + fmtMoney(price, S.currency) : 'Tidak terbaca'), !(isFinite(price) && price > 0));
-  setPv('modalPreview', $('modalBeli').value.trim() === '' ? '' : (isFinite(modal) && modal > 0 ? '= ' + fmtMoney(modal, S.currency) + (isFinite(price) && price > 0 ? ' · ± ' + fmtQty(modal / price) + ' koin' : '') : 'Tidak terbaca'), !(isFinite(modal) && modal > 0));
-  setPv('quantityPreview', $('quantity').value.trim() === '' ? '' : (isFinite(qty) && qty > 0 ? '= ' + fmtQty(qty) + ' koin' + (isFinite(price) && price > 0 ? ' · nominal ± ' + fmtMoney(qty * price, S.currency) : '') : 'Tidak terbaca'), !(isFinite(qty) && qty > 0));
-  setPv('feePreview', $('fee').value.trim() === '' ? '' : (isFinite(fee) && fee >= 0 ? '= ' + fmtMoney(fee, S.currency) : 'Tidak terbaca'), !(isFinite(fee) && fee >= 0));
-}
-
-function formatInputNum(v) {
-  return Number(v).toLocaleString('id-ID', { maximumFractionDigits: 8 });
-}
-
-function resetTxForm() {
-  S.editingId = null;
-  $('transactionForm').reset();
-  $('date').value = nowLocalInputStr();
-  $('txFormTitle').textContent = 'Tambah Transaksi';
-  $('addBtn').innerHTML = '<i class="fas fa-plus"></i> Tambah Transaksi';
-  $('cancelEditGroup').classList.add('hidden');
-  setInputMode('nominal');
-}
-
-function startEdit(tx) {
-  S.editingId = tx.id;
-  const f = fx();
-  $('date').value = String(tx.date).length > 10 ? String(tx.date).slice(0, 16) : String(tx.date) + 'T00:00';
-  $('coin').value = tx.coin;
-  $('type').value = tx.type;
-  $('price').value = formatInputNum(tx.price * f);
-  $('modalBeli').value = formatInputNum((tx.modalBeli > 0 ? tx.modalBeli : tx.quantity * tx.price) * f);
-  $('quantity').value = formatInputNum(tx.quantity);
-  $('fee').value = Number(tx.fee || 0) > 0 ? formatInputNum(tx.fee * f) : '';
-  $('txFormTitle').textContent = 'Edit Transaksi';
-  $('addBtn').innerHTML = '<i class="fas fa-save"></i> Simpan Perubahan';
-  $('cancelEditGroup').classList.remove('hidden');
-  setInputMode('nominal');
-  $('transactionForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  toast('Mengedit transaksi ' + tx.coin + ' ' + String(tx.date).replace('T', ' '), 'info');
-}
-
 async function onAddSingle(e) {
   e.preventDefault();
   const date = $('date').value, coin = $('coin').value, type = $('type').value;
-  const priceD = parseNumberId($('price').value);
-  const feeD = $('fee').value.trim() === '' ? 0 : parseNumberId($('fee').value);
+  const price = parseFloat($('price').value), modal = parseFloat($('modalBeli').value);
   if (!coin) return toast('Pilih koin terlebih dahulu', 'error');
   if (!date) return toast('Tanggal wajib diisi', 'error');
-  if (!isFinite(priceD) || priceD <= 0) return toast('Harga harus lebih dari 0', 'error');
-  if (!isFinite(feeD) || feeD < 0) return toast('Fee harus 0 atau lebih', 'error');
-  let qty, modalD;
-  if (S.inputMode === 'quantity') {
-    qty = parseNumberId($('quantity').value);
-    if (!isFinite(qty) || qty <= 0) return toast('Quantity harus lebih dari 0', 'error');
-    modalD = qty * priceD;
-  } else {
-    modalD = parseNumberId($('modalBeli').value);
-    if (!isFinite(modalD) || modalD <= 0) return toast('Nominal harus lebih dari 0', 'error');
-    qty = modalD / priceD;
-  }
-  if (type === 'sell') {
-    const others = S.transactions.filter(t => t.id !== S.editingId);
-    const held = (computePortfolio(others, {}).coins[coin] || {}).qty || 0;
-    if (qty > held + 1e-12) return toast('Quantity jual melebihi kepemilikan ' + coin + ' (' + fmtQty(held) + ')', 'error');
-  }
+  if (!isFinite(price) || price <= 0) return toast('Harga harus lebih dari 0', 'error');
+  if (!isFinite(modal) || modal <= 0) return toast('Nominal investasi harus lebih dari 0', 'error');
   const btn = $('addBtn');
   setBusy(btn, true);
   try {
     const f = fx();
-    const item = { date: date, coin: coin, type: type, price: priceD / f, modalBeli: modalD / f, quantity: qty, fee: feeD / f };
-    const editing = S.editingId;
-    const d = editing ? await api('update', { id: editing, item: item }) : await api('add', { item: item });
+    const d = await api('add', { item: { date: date, coin: coin, type: type, price: price / f, modalBeli: modal / f } });
     S.transactions = normalize(d.transactions);
-    resetTxForm();
+    $('transactionForm').reset();
+    $('date').value = todayStr();
     renderAll();
-    toast(editing ? 'Perubahan transaksi tersimpan' : 'Transaksi tersimpan di Google Sheets', 'success');
+    toast('Transaksi tersimpan di Google Sheets', 'success');
     updatePrices();
   } catch (err) { reportError(err); }
   finally { setBusy(btn, false); }
@@ -1863,24 +1311,16 @@ function parseNum(raw) {
   return isFinite(n) ? n : NaN;
 }
 
-// Terima YYYY-MM-DD, YYYY/MM/DD, DD/MM/YYYY, DD-MM-YYYY (hari duluan), opsional jam HH:mm sesudahnya
+// Terima YYYY-MM-DD, YYYY/MM/DD, DD/MM/YYYY, DD-MM-YYYY (hari duluan)
 function parseDateStr(s) {
   s = String(s).trim();
-  let time = '';
-  const tm = s.match(/[T ](\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-  if (tm) {
-    const hh = +tm[1], mm = +tm[2];
-    if (hh > 23 || mm > 59) return null;
-    time = 'T' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
-    s = s.slice(0, tm.index).trim();
-  }
   let y, m, d, x;
   if ((x = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))) { y = +x[1]; m = +x[2]; d = +x[3]; }
   else if ((x = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))) { d = +x[1]; m = +x[2]; y = +x[3]; }
   else return null;
   const dt = new Date(Date.UTC(y, m - 1, d));
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
-  return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') + time;
+  return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 }
 
 function parseType(s) {
@@ -1897,222 +1337,86 @@ function splitLine(line) {
   return line.split(',');
 }
 
-function parseBatchText(raw) {
-  const f = fx();
-  const items = [], errors = [], rows = [];
-  String(raw || '').split(/\r?\n/).forEach((line, idx) => {
-    line = line.trim();
-    if (!line || /^(date|tanggal)\b/i.test(line)) return;
-    const n = idx + 1;
-    const p = splitLine(line).map(s => s.trim());
-    while (p.length > 5 && p[p.length - 1] === '') p.pop();
-    if (p.length < 5 || p.length > 6) {
-      errors.push('Baris ' + n + ': terbaca ' + p.length + ' kolom, seharusnya 5-6 (tanggal; koin; tipe; harga; nominal; fee opsional).' +
-        (p.length > 6 ? '\n   Jika angka memakai koma desimal, pisahkan kolom dengan titik koma (;) atau tab.' : ''));
-      rows.push({ line: n, ok: false, text: line });
-      return;
-    }
-    const date = parseDateStr(p[0]);
-    let coin = p[1].toUpperCase().replace(/[^A-Z0-9]/g, '');
-    coin = COIN_ALIASES[coin] || coin;
-    const type = parseType(p[2]);
-    const price = parseNumberId(p[3]), modal = parseNumberId(p[4]);
-    const fee = p.length === 6 && p[5] !== '' ? parseNumberId(p[5]) : 0;
-    if (!date) { errors.push('Baris ' + n + ': tanggal "' + p[0] + '" tidak valid (pakai YYYY-MM-DD atau DD/MM/YYYY)'); rows.push({ line: n, ok: false, text: line }); return; }
-    if (!coinBySymbol(coin)) { errors.push('Baris ' + n + ': koin "' + p[1] + '" tidak dikenal'); rows.push({ line: n, ok: false, text: line }); return; }
-    if (!type) { errors.push('Baris ' + n + ': tipe "' + p[2] + '" harus buy/sell (atau beli/jual)'); rows.push({ line: n, ok: false, text: line }); return; }
-    if (!isFinite(price) || price <= 0) { errors.push('Baris ' + n + ': harga "' + p[3] + '" tidak terbaca'); rows.push({ line: n, ok: false, text: line }); return; }
-    if (!isFinite(modal) || modal <= 0) { errors.push('Baris ' + n + ': nominal "' + p[4] + '" tidak terbaca'); rows.push({ line: n, ok: false, text: line }); return; }
-    if (!isFinite(fee) || fee < 0) { errors.push('Baris ' + n + ': fee "' + p[5] + '" tidak terbaca'); rows.push({ line: n, ok: false, text: line }); return; }
-    const item = { date: date, coin: coin, type: type, price: price / f, modalBeli: modal / f, fee: fee / f };
-    items.push(item);
-    rows.push({ line: n, ok: true, text: line, item: item });
-  });
-  return { items: items, errors: errors, rows: rows };
-}
-
-async function sendBatchItems(items, btn) {
-  setBusy(btn, true);
-  try {
-    const d = await api('addBatch', { items: items });
-    S.transactions = normalize(d.transactions);
-    renderAll();
-    toast(items.length + ' transaksi tersimpan', 'success');
-    updatePrices();
-    return true;
-  } catch (err) { reportError(err); return false; }
-  finally { setBusy(btn, false); }
-}
-
 async function onAddBatch(e) {
   e.preventDefault();
   const errBox = $('batchError');
   errBox.textContent = '';
   const raw = $('batchInput').value.trim();
   if (!raw) { errBox.textContent = 'Masukkan minimal satu transaksi.'; return; }
-  const parsed = parseBatchText(raw);
-  if (parsed.errors.length) { errBox.textContent = parsed.errors.slice(0, 15).join('\n') + (parsed.errors.length > 15 ? '\n...dan ' + (parsed.errors.length - 15) + ' error lain' : ''); return; }
-  if (!parsed.items.length) { errBox.textContent = 'Tidak ada transaksi valid.'; return; }
-  if (parsed.items.length > 500) { errBox.textContent = 'Maksimal 500 transaksi per batch.'; return; }
-  if (await sendBatchItems(parsed.items, $('batchBtn'))) $('batchInput').value = '';
-}
 
-/* ---- ekspor / impor CSV ---- */
-function downloadText(filename, text) {
-  const blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
-function csvNum(v) { return String(Number(v)); }
-function buildTxCsv() {
-  const lines = ['date;coin;type;price;modalBeli;quantity;fee'];
-  sortedDesc(S.transactions).slice().reverse().forEach(t => {
-    lines.push([t.date, t.coin, t.type, csvNum(t.price), csvNum(t.modalBeli), csvNum(t.quantity), csvNum(t.fee || 0)].join(';'));
-  });
-  return lines.join('\r\n');
-}
-function exportTxCsv() {
-  if (!S.transactions.length) return toast('Tidak ada transaksi untuk diekspor', 'info');
-  downloadText('porto-transaksi-' + todayStr() + '.csv', buildTxCsv());
-  toast('CSV transaksi diunduh', 'success');
-}
-function exportSummaryCsv() {
-  if (!S.transactions.length) return toast('Tidak ada transaksi untuk diekspor', 'info');
-  const comp = computePortfolio(S.transactions, S.prices);
-  const lines = ['coin;quantity;avgPrice;price;value;unrealizedPnl;realizedPnl;allocationPct'];
-  Object.keys(comp.coins).forEach(sym => {
-    const c = comp.coins[sym];
-    lines.push([sym, csvNum(c.qty), csvNum(c.avgPrice), c.price === null ? '' : csvNum(c.price), csvNum(c.value), csvNum(c.unrealized), csvNum(c.realized), csvNum(c.allocation)].join(';'));
-  });
-  lines.push(['TOTAL', '', '', '', csvNum(comp.totals.value), csvNum(comp.totals.unrealized), csvNum(comp.totals.realized), '100'].join(';'));
-  downloadText('porto-ringkasan-' + todayStr() + '.csv', lines.join('\r\n'));
-  toast('CSV ringkasan (Excel) diunduh', 'success');
-}
-function downloadTemplate() {
-  downloadText('templat-transaksi.csv',
-    'date;coin;type;price;modalBeli;fee\r\n2026-01-15;BTC;buy;1500000000;5000000;5000\r\n2026-01-20T09:30;ETH;sell;45000000;2000000;2000');
-}
-async function onCsvFile(e) {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
-  const box = $('importPreview');
-  box.innerHTML = '';
-  let text;
-  try { text = await file.text(); } catch (err) { toast('Gagal membaca file', 'error'); return; }
-  const parsed = parseBatchText(text);
-  const head = document.createElement('p');
-  head.textContent = 'Pratinjau impor "' + file.name + '": ' + parsed.items.length + ' baris valid, ' + parsed.errors.length + ' baris gagal.';
-  box.appendChild(head);
-  if (parsed.errors.length) {
-    const pre = document.createElement('pre');
-    pre.style.cssText = 'color:var(--danger);white-space:pre-line;font-size:13px';
-    pre.textContent = parsed.errors.slice(0, 15).join('\n');
-    box.appendChild(pre);
-  }
-  if (parsed.items.length) {
-    const wrap = document.createElement('div');
-    wrap.style.overflowX = 'auto';
-    const tbl = document.createElement('table');
-    tbl.innerHTML = '<thead><tr><th>Baris</th><th>Tanggal</th><th>Koin</th><th>Tipe</th><th>Harga (IDR)</th><th>Nominal (IDR)</th><th>Fee</th></tr></thead>';
-    const tb = document.createElement('tbody');
-    parsed.rows.filter(r => r.ok).slice(0, 20).forEach(r => {
-      const tr = tb.insertRow();
-      tr.appendChild(td(String(r.line)));
-      tr.appendChild(td(r.item.date.replace('T', ' ')));
-      tr.appendChild(td(r.item.coin));
-      tr.appendChild(td(r.item.type === 'buy' ? 'BELI' : 'JUAL'));
-      tr.appendChild(td(fmtMoney(r.item.price, 'IDR')));
-      tr.appendChild(td(fmtMoney(r.item.modalBeli, 'IDR')));
-      tr.appendChild(td(r.item.fee > 0 ? fmtMoney(r.item.fee, 'IDR') : '-'));
-    });
-    tbl.appendChild(tb); wrap.appendChild(tbl); box.appendChild(wrap);
-    if (parsed.items.length > 20) {
-      const more = document.createElement('p');
-      more.textContent = '…dan ' + (parsed.items.length - 20) + ' baris valid lain.';
-      box.appendChild(more);
+  const f = fx();
+  const items = [], errors = [];
+  raw.split(/\r?\n/).forEach((line, idx) => {
+    line = line.trim();
+    if (!line || /^(date|tanggal)\b/i.test(line)) return;
+    const n = idx + 1;
+    const p = splitLine(line).map(s => s.trim());
+    while (p.length > 5 && p[p.length - 1] === '') p.pop();
+    if (p.length !== 5) {
+      errors.push('Baris ' + n + ': terbaca ' + p.length + ' kolom, seharusnya 5 (date, coin, type, harga, modal).' +
+        (p.length > 5 ? '\n   Jika angka memakai koma (mis. 62.534,5), pisahkan kolom dengan titik koma (;) atau tab.\n   Contoh: 2026-11-19;BTC;BUY;62.534,5;39' : ''));
+      return;
     }
-    const send = document.createElement('button');
-    send.className = 'btn'; send.type = 'button';
-    send.innerHTML = '<i class="fas fa-upload"></i> Kirim ' + parsed.items.length + ' Transaksi';
-    send.addEventListener('click', async () => {
-      if (parsed.items.length > 500) return toast('Maksimal 500 transaksi per batch', 'error');
-      if (await sendBatchItems(parsed.items, send)) box.innerHTML = '';
-    });
-    box.appendChild(send);
-  }
-}
-
-function onClearAll() {
-  if (!S.transactions.length) return toast('Tidak ada transaksi untuk dihapus', 'info');
-  const box = document.createElement('div');
-  const p = document.createElement('p');
-  p.textContent = 'Semua ' + S.transactions.length + ' transaksi akan dihapus (soft delete, bisa di-undo sesudahnya). File CSV cadangan akan diunduh otomatis sebelum penghapusan. Ketik HAPUS untuk melanjutkan.';
-  box.appendChild(p);
-  const inp = document.createElement('input');
-  inp.className = 'form-control'; inp.placeholder = 'Ketik HAPUS'; inp.style.margin = '12px 0';
-  box.appendChild(inp);
-  const btn = document.createElement('button');
-  btn.className = 'btn btn-danger'; btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-trash-alt"></i> Hapus Semua';
-  inp.addEventListener('input', () => { btn.disabled = inp.value.trim() !== 'HAPUS'; });
-  btn.addEventListener('click', async () => {
-    const ids = S.transactions.map(t => t.id);
-    downloadText('porto-cadangan-' + todayStr() + '.csv', buildTxCsv());
-    setBusy(btn, true);
-    try {
-      const d = await api('clear');
-      S.transactions = normalize(d.transactions);
-      S.selectedCoin = '';
-      closeModal();
-      renderAll();
-      toast('Semua transaksi dihapus. CSV cadangan terunduh.', 'success', 'Undo', async () => {
-        for (const id of ids) { try { await api('restore', { id: id }); } catch (e) { /* lanjutkan */ } }
-        await loadTransactions(); renderAll(); updatePrices();
-        toast('Penghapusan dibatalkan', 'success');
-      }, 10000);
-    } catch (err) { reportError(err); }
-    finally { setBusy(btn, false); }
+    const date = parseDateStr(p[0]);
+    let coin = p[1].toUpperCase().replace(/[^A-Z0-9]/g, '');
+    coin = COIN_ALIASES[coin] || coin;
+    const type = parseType(p[2]);
+    const price = parseNum(p[3]), modal = parseNum(p[4]);
+    if (!date) { errors.push('Baris ' + n + ': tanggal "' + p[0] + '" tidak valid (pakai YYYY-MM-DD atau DD/MM/YYYY)'); return; }
+    if (!coinBySymbol(coin)) { errors.push('Baris ' + n + ': koin "' + p[1] + '" tidak dikenal'); return; }
+    if (!type) { errors.push('Baris ' + n + ': type "' + p[2] + '" harus buy/sell (atau beli/jual)'); return; }
+    if (!isFinite(price) || price <= 0) { errors.push('Baris ' + n + ': harga "' + p[3] + '" tidak terbaca'); return; }
+    if (!isFinite(modal) || modal <= 0) { errors.push('Baris ' + n + ': modal "' + p[4] + '" tidak terbaca'); return; }
+    items.push({ date: date, coin: coin, type: type, price: price / f, modalBeli: modal / f });
   });
-  box.appendChild(btn);
-  openModal('Hapus Semua Transaksi', box);
-  inp.focus();
+  if (errors.length) { errBox.textContent = errors.slice(0, 15).join('\n') + (errors.length > 15 ? '\n...dan ' + (errors.length - 15) + ' error lain' : ''); return; }
+  if (!items.length) { errBox.textContent = 'Tidak ada transaksi valid.'; return; }
+  if (items.length > 500) { errBox.textContent = 'Maksimal 500 transaksi per batch.'; return; }
+
+  const btn = $('batchBtn');
+  setBusy(btn, true);
+  try {
+    const d = await api('addBatch', { items: items });
+    S.transactions = normalize(d.transactions);
+    $('batchInput').value = '';
+    renderAll();
+    toast(items.length + ' transaksi tersimpan', 'success');
+    updatePrices();
+  } catch (err) { if (!err.silent) errBox.textContent = err.message; }
+  finally { setBusy(btn, false); }
 }
 
-async function onTxTableClick(e) {
-  const editBtn = e.target.closest('button[data-edit]');
-  if (editBtn) {
-    const tx = S.transactions.find(t => t.id === editBtn.dataset.edit);
-    if (tx) startEdit(tx);
-    return;
-  }
-  const btn = e.target.closest('button[data-del]');
+async function onClearAll() {
+  if (!S.transactions.length) return toast('Tidak ada transaksi untuk dihapus', 'info');
+  if (!confirm('Hapus SEMUA transaksi Anda dari Google Sheets? Tindakan ini tidak bisa dibatalkan.')) return;
+  const btn = $('clearTransactions');
+  setBusy(btn, true);
+  try {
+    const d = await api('clear');
+    S.transactions = normalize(d.transactions);
+    S.selectedCoin = '';
+    renderAll();
+    toast('Semua transaksi dihapus', 'success');
+  } catch (err) { reportError(err); }
+  finally { setBusy(btn, false); }
+}
+
+async function onDeleteRow(e) {
+  const btn = e.target.closest('button[data-id]');
   if (!btn) return;
-  const id = btn.dataset.del;
+  if (!confirm('Hapus transaksi ini?')) return;
   btn.disabled = true;
   try {
-    const d = await api('delete', { id: id });
+    const d = await api('delete', { id: btn.dataset.id });
     S.transactions = normalize(d.transactions);
-    if (S.editingId === id) resetTxForm();
     renderAll();
-    toast('Transaksi dihapus', 'success', 'Undo', async () => {
-      try {
-        const r = await api('restore', { id: id });
-        S.transactions = normalize(r.transactions);
-        renderAll(); updatePrices();
-        toast('Transaksi dikembalikan', 'success');
-      } catch (err) { reportError(err); }
-    }, 10000);
+    toast('Transaksi dihapus', 'success');
   } catch (err) { btn.disabled = false; reportError(err); }
 }
 
 /* ======================= SOCKET REALTIME (Binance) ======================= */
 function createTickerSocket(getUrl, onMsg, onStatus) {
-  let ws = null, closed = false, retry = 0, timer = null, watch = null, lastMsg = 0, openedAt = 0;
+  let ws = null, closed = false, retry = 0, timer = null;
   function schedule() {
     if (closed) return;
     clearTimeout(timer);
@@ -2120,29 +1424,17 @@ function createTickerSocket(getUrl, onMsg, onStatus) {
   }
   function connect() {
     if (closed) return;
-    try { ws = new WebSocket(getUrl(retry)); } catch (e) { onStatus(false); schedule(); return; }
-    openedAt = Date.now(); lastMsg = 0;
-    ws.onopen = () => { openedAt = Date.now(); };
-    ws.onmessage = ev => {
-      if (lastMsg === 0) { retry = 0; onStatus(true); }
-      lastMsg = Date.now();
-      try { onMsg(JSON.parse(ev.data)); } catch (e) { /* abaikan */ }
-    };
+    try { ws = new WebSocket(getUrl()); } catch (e) { onStatus(false); schedule(); return; }
+    ws.onopen = () => { retry = 0; onStatus(true); };
+    ws.onmessage = ev => { try { onMsg(JSON.parse(ev.data)); } catch (e) { /* abaikan */ } };
     ws.onclose = () => { onStatus(false); schedule(); };
     ws.onerror = () => { try { ws.close(); } catch (e) { /* abaikan */ } };
-    clearInterval(watch);
-    watch = setInterval(() => {
-      if (closed || !ws) return;
-      const ref = lastMsg || openedAt;
-      if (ref && Date.now() - ref > 15000) { try { ws.close(); } catch (e) { /* abaikan */ } }
-    }, 5000);
   }
   connect();
   return {
     close() {
       closed = true;
       clearTimeout(timer);
-      clearInterval(watch);
       if (ws) {
         ws.onopen = ws.onclose = ws.onerror = ws.onmessage = null;
         try { ws.close(); } catch (e) { /* abaikan */ }
@@ -2175,7 +1467,7 @@ function fmtPx(p) {
   if (!isFinite(p)) return '-';
   const a = Math.abs(p);
   const d = a >= 1000 ? 2 : a >= 10 ? 3 : a >= 1 ? 4 : a >= 0.1 ? 5 : a >= 0.01 ? 6 : 8;
-  return p.toLocaleString('id-ID', { minimumFractionDigits: Math.min(2, d), maximumFractionDigits: d });
+  return p.toLocaleString('en-US', { minimumFractionDigits: Math.min(2, d), maximumFractionDigits: d });
 }
 function fmtVol(v) {
   v = Number(v);
@@ -2187,7 +1479,7 @@ function fmtVol(v) {
   return v.toFixed(2);
 }
 function fmtUsd(v) {
-  return '$' + Number(v).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 function chartColors() {
   const light = document.body.classList.contains('light-theme');
@@ -2430,7 +1722,7 @@ function scheduleRender() {
 function renderLive() {
   const el = $('mkLive');
   el.className = 'mk-live' + (M.wsOk ? ' ok' : '');
-  $('mkLiveText').textContent = M.wsOk ? 'Realtime' : (M.ticker ? 'Polling' : 'Memuat…');
+  $('mkLiveText').textContent = M.wsOk ? 'Realtime (WebSocket)' : 'Menyambung… / polling';
 }
 
 function renderHeader() {
@@ -2775,23 +2067,20 @@ function renderRainbow() {
 function renderRainbowStats() {
   if (!R.model || !R.hist) return;
   const m = R.model, now = Date.now();
-  const lastHist = R.hist[R.hist.length - 1];
-  const usd = btcUsdRealtime();
-  const price = usd !== null ? usd : (R.price !== null ? R.price : lastHist[1]);
+  const price = R.price !== null ? R.price : R.hist[R.hist.length - 1][1];
   const center = rbCenter(m, now), idx = rbBandIndex(m, price, now);
   const k = Math.max(0, Math.min(8, idx)), band = RB_BANDS[k];
   $('rbPrice').textContent = fmtUsd(price);
-  $('rbLive').textContent = usd !== null ? '● Realtime via ' + S.apiName : (R.wsOk ? '● Realtime (WebSocket)' : (R.price !== null ? '● Polling' : 'Harga penutupan terakhir'));
-  $('rbClosePrice').textContent = 'Penutupan terakhir (' + new Date(lastHist[0]).toISOString().slice(0, 10) + '): ' + fmtUsd(lastHist[1]);
+  $('rbLive').textContent = R.wsOk ? '● Realtime (WebSocket)' : (R.price !== null ? '● Polling' : 'Harga penutupan terakhir');
   const be = $('rbBand');
   be.textContent = band.name;
   be.style.color = band.color;
   $('rbBandId').textContent = band.id + (idx < 0 ? ' (di bawah band terendah)' : idx > 8 ? ' (di atas band tertinggi)' : '');
   $('rbModel').textContent = fmtUsd(center);
   const diff = (price / center - 1) * 100, de = $('rbDiff');
-  de.textContent = fmtPct(diff, true);
+  de.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2) + '%';
   de.className = 'card-value ' + (diff >= 0 ? 'positive' : 'negative');
-  $('rbDays').textContent = 'Hari ke-' + Math.floor((now - GENESIS) / DAY).toLocaleString('id-ID') + ' sejak 9 Jan 2009';
+  $('rbDays').textContent = 'Hari ke-' + Math.floor((now - GENESIS) / DAY).toLocaleString('en-US') + ' sejak 9 Jan 2009';
   const box = $('rbLegend');
   box.innerHTML = '';
   for (let i = 8; i >= 0; i--) {
@@ -2805,7 +2094,7 @@ function renderRainbowStats() {
     box.appendChild(row);
   }
   $('rbInfo').textContent = 'Model: log10(harga) = ' + m.a.toFixed(4) + ' × ln(hari sejak 9 Jan 2009) ' + (m.b < 0 ? '− ' : '+ ') + Math.abs(m.b).toFixed(4) +
-    '  |  R² = ' + m.r2.toFixed(3).replace('.', ',') + '  |  ' + m.n.toLocaleString('id-ID') + ' hari data (' + R.source + '). ' +
+    '  |  R² = ' + m.r2.toFixed(3) + '  |  ' + m.n.toLocaleString('en-US') + ' hari data (' + R.source + '). ' +
     'Kurva dikalibrasi otomatis dari data harga historis, jadi bandnya bisa sedikit berbeda dari situs rainbow chart lain. Hanya alat visualisasi sentimen, bukan saran investasi.';
 }
 
@@ -2914,8 +2203,7 @@ function h(tag, props) {
 const W = {
   items: [], alerts: [], tg: { configured: false, linked: false, bot: '' }, engine: { lastRun: '', error: '' },
   prices: {}, spark: {}, sparkTs: {}, filter: 'all', active: false, token: 0, ws: {}, wsOk: {},
-  poll: null, alertTimer: null, updTimer: null, listCache: {},
-  loaded: false, loadError: '', pollOkAt: 0, prevAlerts: null
+  poll: null, alertTimer: null, updTimer: null, listCache: {}
 };
 const WL_FILTERS = [['all', 'Semua'], ['spot', 'Spot'], ['perp', 'Perpetual'], ['gainers', 'Gainers'], ['losers', 'Losers']];
 const wlKey = (m, s) => m + ':' + s;
@@ -2934,34 +2222,9 @@ function wlAllWsOk() {
   return ['spot', 'perp'].every(m => !W.items.some(i => i.market === m) || W.wsOk[m]);
 }
 function wlUpdateLive() {
-  const el = $('wlLive'), retryBtn = $('wlRetry');
-  if (!W.loaded) {
-    el.className = 'mk-live';
-    $('wlLiveText').textContent = 'Memuat…';
-    retryBtn.classList.add('hidden');
-    return;
-  }
-  if (!W.items.length) {
-    el.className = 'mk-live';
-    $('wlLiveText').textContent = 'Belum ada koin';
-    retryBtn.classList.add('hidden');
-    return;
-  }
   const ok = wlAllWsOk();
-  const polling = W.pollOkAt && Date.now() - W.pollOkAt < 20000;
-  if (ok) {
-    el.className = 'mk-live ok';
-    $('wlLiveText').textContent = 'Realtime';
-    retryBtn.classList.add('hidden');
-  } else if (polling) {
-    el.className = 'mk-live';
-    $('wlLiveText').textContent = 'Polling 5 dtk';
-    retryBtn.classList.add('hidden');
-  } else {
-    el.className = 'mk-live bad';
-    $('wlLiveText').textContent = 'Gagal — coba lagi';
-    retryBtn.classList.remove('hidden');
-  }
+  $('wlLive').className = 'mk-live' + (ok && W.items.length ? ' ok' : '');
+  $('wlLiveText').textContent = !W.items.length ? 'Belum ada koin' : (ok ? 'Realtime (WebSocket)' : 'Menyambung… / polling');
 }
 
 function applyWlData(d) {
@@ -2974,51 +2237,15 @@ function applyWlData(d) {
 async function wlEnter() {
   W.active = true;
   const token = ++W.token;
-  W.loaded = false; W.loadError = '';
-  renderWatchlist(); renderAlerts(); wlUpdateLive();
+  renderWatchlist(); renderAlerts();
   try {
     applyWlData(await api('wl_list'));
-  } catch (err) {
-    W.loadError = err.message || 'Gagal memuat watchlist';
-    W.loaded = true;
-    renderWatchlist(); renderAlerts(); wlUpdateLive();
-    reportError(err);
-    return;
-  }
+  } catch (err) { reportError(err); return; }
   if (token !== W.token) return;
-  W.loaded = true;
-  W.prevAlerts = alertSnapshot();
   renderWatchlist(); renderAlerts(); wlUpdatePrices();
   wlOpenSockets(token); wlFetchPrices(token); wlLoadSparks(token); wlUpdateLive();
   W.poll = setInterval(() => { if (W.active && W.items.length && !wlAllWsOk()) wlFetchPrices(W.token); }, 5000);
   W.alertTimer = setInterval(() => { if (W.active) wlRefreshAlerts(); }, 60000);
-}
-
-function alertSnapshot() {
-  const m = {};
-  W.alerts.forEach(a => { m[a.id] = a.status + '|' + (a.triggeredAt || ''); });
-  return m;
-}
-function browserNotifEnabled() {
-  try { return localStorage.getItem('porto_browser_notif') === '1'; } catch (e) { return false; }
-}
-function notifyBrowser(title, body) {
-  if (!browserNotifEnabled()) return;
-  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  try { new Notification(title, { body: body }); } catch (e) { /* abaikan */ }
-}
-function detectNewTriggers() {
-  if (!W.prevAlerts) { W.prevAlerts = alertSnapshot(); return; }
-  W.alerts.forEach(a => {
-    const key = a.status + '|' + (a.triggeredAt || '');
-    if (W.prevAlerts[a.id] !== undefined && W.prevAlerts[a.id] !== key && a.triggeredAt) {
-      const age = Date.now() - new Date(a.triggeredAt).getTime();
-      if (age >= 0 && age < 5 * 60 * 1000) {
-        notifyBrowser('Alert ' + baseOf(a.symbol) + '/USDT terpicu', 'Target ' + a.target + ' tercapai pada ' + fmtDT(a.triggeredAt));
-      }
-    }
-  });
-  W.prevAlerts = alertSnapshot();
 }
 
 function wlStop() {
@@ -3036,25 +2263,18 @@ function wlRefreshStreams() {
 }
 
 async function wlRefreshAlerts() {
-  try {
-    applyWlData(await api('wl_list'));
-    detectNewTriggers();
-    renderAlerts(); renderWatchlist(); wlUpdatePrices(); wlUpdateLive();
-  }
+  try { applyWlData(await api('wl_list')); renderAlerts(); renderWatchlist(); wlUpdatePrices(); }
   catch (err) { /* abaikan: refresh latar belakang */ }
 }
 
 function wlOpenSockets(token) {
-  const HOSTS = {
-    spot: ['wss://stream.binance.com:9443/stream?streams=', 'wss://data-stream.binance.vision/stream?streams='],
-    perp: ['wss://fstream.binance.com/stream?streams=']
-  };
   ['spot', 'perp'].forEach(m => {
     if (W.ws[m]) { W.ws[m].close(); W.ws[m] = null; }
     W.wsOk[m] = false;
     const streams = W.items.filter(i => i.market === m).map(i => i.symbol.toLowerCase() + '@miniTicker');
     if (!streams.length) return;
-    W.ws[m] = createTickerSocket(attempt => HOSTS[m][attempt % HOSTS[m].length] + streams.join('/'), msg => {
+    const host = m === 'perp' ? 'wss://fstream.binance.com/stream?streams=' : 'wss://stream.binance.com:9443/stream?streams=';
+    W.ws[m] = createTickerSocket(() => host + streams.join('/'), msg => {
       const d = msg && msg.data;
       if (token !== W.token || !d || d.c === undefined) return;
       W.prices[wlKey(m, d.s)] = { c: +d.c, o: +d.o };
@@ -3084,10 +2304,9 @@ async function wlFetchPrices(token) {
       }
       if (token !== W.token) return;
       rows.forEach(x => { W.prices[wlKey(m, x.symbol)] = { c: +x.lastPrice, o: +x.openPrice }; });
-      if (rows.length) W.pollOkAt = Date.now();
     } catch (e) { /* abaikan: WebSocket/polling berikutnya */ }
   }
-  if (token === W.token) { wlUpdatePrices(); wlUpdateLive(); }
+  if (token === W.token) wlUpdatePrices();
 }
 
 async function wlLoadSparks(token) {
@@ -3120,100 +2339,9 @@ function wlUpdatePrices() {
     if (!p) return;
     row.querySelector('.wl-px').textContent = fmtPx(p.c);
     const c = p.o > 0 ? (p.c / p.o - 1) * 100 : 0, ch = row.querySelector('.wl-ch');
-    ch.textContent = fmtPct(c, true);
+    ch.textContent = (c >= 0 ? '+' : '') + c.toFixed(2) + '%';
     ch.className = 'wl-ch ' + (c >= 0 ? 'up' : 'dn');
   });
-  document.querySelectorAll('#wlRows .wl-pos[data-pos]').forEach(el => {
-    const it = W.items.find(i => wlKey(i.market, i.symbol) === el.dataset.pos);
-    if (!it) return;
-    const fresh = positionLine(it);
-    if (fresh) { el.textContent = fresh.textContent; el.className = fresh.className; }
-  });
-}
-
-function loadPositions() {
-  try { return JSON.parse(localStorage.getItem('porto_positions_' + (S.session ? S.session.username.toLowerCase() : '')) || '{}'); }
-  catch (e) { return {}; }
-}
-function savePositions(map) {
-  try { localStorage.setItem('porto_positions_' + (S.session ? S.session.username.toLowerCase() : ''), JSON.stringify(map)); } catch (e) { /* abaikan */ }
-}
-function positionLine(it) {
-  const pos = loadPositions()[wlKey(it.market, it.symbol)];
-  if (!pos) return null;
-  const p = W.prices[wlKey(it.market, it.symbol)];
-  const liq = liquidationPrice(pos.side, pos.entry, pos.leverage, pos.mmr);
-  const dist = p ? liquidationDistancePct(pos.side, pos.entry, pos.leverage, pos.mmr, p.c) : NaN;
-  const el = h('div', { class: 'wl-pos', 'data-pos': wlKey(it.market, it.symbol) });
-  const qty = pos.margin * pos.leverage / pos.entry;
-  let txt = 'Posisi ' + (pos.side === 'short' ? 'SHORT' : 'LONG') + ' ' + pos.leverage + 'x · Entry ' + fmtPx(pos.entry) +
-    ' · Margin ' + fmtPx(pos.margin) + ' USDT · Qty ±' + fmtQty(qty) + ' · Likuidasi ±' + fmtPx(liq);
-  if (isFinite(dist)) txt += ' · Jarak ' + fmtPct(dist, true) + (dist < 0 ? ' (LEWAT LIKUIDASI)' : '');
-  el.textContent = txt;
-  if (isFinite(dist) && dist < 2) el.classList.add('danger');
-  else if (isFinite(dist) && dist < 5) el.classList.add('warn');
-  return el;
-}
-function openPositionModal(it) {
-  const base = baseOf(it.symbol);
-  const key = wlKey(it.market, it.symbol);
-  const cur = loadPositions()[key] || {};
-  const p = W.prices[key];
-  const side = h('select', { class: 'form-control', 'aria-label': 'Arah posisi' },
-    h('option', { value: 'long', text: 'Long' }), h('option', { value: 'short', text: 'Short' }));
-  side.value = cur.side || 'long';
-  const entry = h('input', { class: 'form-control', type: 'text', inputmode: 'decimal', placeholder: 'Harga entry (USDT)', 'aria-label': 'Harga entry' });
-  entry.value = cur.entry ? formatInputNum(cur.entry) : (p ? formatInputNum(p.c) : '');
-  const lev = h('input', { class: 'form-control', type: 'text', inputmode: 'decimal', placeholder: 'Leverage (mis. 10)', 'aria-label': 'Leverage' });
-  lev.value = cur.leverage ? formatInputNum(cur.leverage) : '10';
-  const margin = h('input', { class: 'form-control', type: 'text', inputmode: 'decimal', placeholder: 'Margin (USDT)', 'aria-label': 'Margin USDT' });
-  margin.value = cur.margin ? formatInputNum(cur.margin) : '';
-  const mmr = h('input', { class: 'form-control', type: 'text', inputmode: 'decimal', placeholder: 'Maintenance margin % (default 0,5)', 'aria-label': 'Maintenance margin persen' });
-  mmr.value = cur.mmr !== undefined ? formatInputNum(cur.mmr * 100) : '0,5';
-  const result = h('div', { class: 'wl-warn', style: 'margin-top:12px' });
-  const calc = () => {
-    const e = parseNumberId(entry.value), l = parseNumberId(lev.value), mg = parseNumberId(margin.value), mm = parseNumberId(mmr.value);
-    const liq = liquidationPrice(side.value, e, l, isFinite(mm) ? mm / 100 : 0.005);
-    if (!isFinite(liq) || !(mg > 0)) { result.textContent = 'Isi entry, leverage, dan margin untuk melihat perkiraan likuidasi.'; return null; }
-    const qty = mg * l / e;
-    const dist = p ? liquidationDistancePct(side.value, e, l, isFinite(mm) ? mm / 100 : 0.005, p.c) : NaN;
-    result.textContent = 'Qty ±' + fmtQty(qty) + ' ' + base + ' · Harga likuidasi ±' + fmtPx(liq) + ' USDT' +
-      (p ? ' · Jarak dari harga sekarang ' + fmtPct(dist, true) : '') + '. Perkiraan isolated; mark price & tier maintenance venue Anda yang menentukan.';
-    result.className = 'wl-warn' + (isFinite(dist) && dist < 2 ? ' wl-pos danger' : '');
-    return { side: side.value, entry: e, leverage: l, margin: mg, mmr: isFinite(mm) ? mm / 100 : 0.005 };
-  };
-  [side, entry, lev, margin, mmr].forEach(el => el.addEventListener('input', calc));
-  const save = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-save' }), ' Simpan Posisi');
-  save.addEventListener('click', () => {
-    const v = calc();
-    if (!v) return toast('Data posisi belum lengkap', 'error');
-    const map = loadPositions();
-    map[key] = v;
-    savePositions(map);
-    renderWatchlist(); wlUpdatePrices();
-    toast('Posisi ' + base + ' tersimpan (lokal)', 'success');
-    closeModal();
-  });
-  const del = h('button', { class: 'btn btn-danger', type: 'button' }, h('i', { class: 'fas fa-trash-alt' }), ' Hapus Posisi');
-  del.addEventListener('click', () => {
-    const map = loadPositions();
-    delete map[key];
-    savePositions(map);
-    renderWatchlist(); wlUpdatePrices();
-    closeModal();
-  });
-  const box = h('div', null,
-    h('p', { style: 'margin-bottom:12px;color:var(--text-secondary)', text: base + '/USDT Perpetual · posisi disimpan lokal di browser ini, bukan order ke exchange.' }),
-    h('div', { class: 'pos-grid' },
-      h('div', null, h('label', { text: 'Arah' }), side),
-      h('div', null, h('label', { text: 'Entry (USDT)' }), entry),
-      h('div', null, h('label', { text: 'Leverage' }), lev),
-      h('div', null, h('label', { text: 'Margin (USDT)' }), margin),
-      h('div', null, h('label', { text: 'Maintenance margin %' }), mmr)),
-    result,
-    h('div', { class: 'wl-actions' }, save, cur.entry ? del : null));
-  openModal('Posisi Perpetual ' + base, box);
-  calc();
 }
 
 function wlRow(it) {
@@ -3223,16 +2351,14 @@ function wlRow(it) {
   logo.appendChild(logoImg({ name: base, logo: coin && coin.logo ? coin.logo : 'https://s3-symbol-logo.tradingview.com/crypto/XTVC' + base + '.svg' }, base));
   const spark = h('div', { class: 'wl-spark', 'data-spark': k });
   if (W.spark[k]) spark.innerHTML = sparkSvg(W.spark[k]);
-  return h('div', { class: 'wl-row', 'data-key': k, title: 'Buka di tab Grafik', onclick: () => wlOpenChart(it) },
+  return h('div', { class: 'wl-row', 'data-key': k, title: 'Buka di tab Chart', onclick: () => wlOpenChart(it) },
     logo,
     h('div', { class: 'wl-sym' }, base, h('small', { text: '/USDT' }), it.market === 'perp' ? h('span', { class: 'wl-tag', text: 'PERP' }) : null),
     spark,
     h('div', { class: 'wl-px', text: '-' }),
     h('div', { class: 'wl-ch', text: '-' }),
-    it.market === 'perp' ? h('button', { class: 'wl-icon', type: 'button', title: 'Posisi & jarak likuidasi', 'aria-label': 'Posisi ' + base, onclick: e => { e.stopPropagation(); openPositionModal(it); } }, h('i', { class: 'fas fa-crosshairs' })) : null,
     h('button', { class: 'wl-icon' + (hasAlert ? ' on' : ''), type: 'button', title: 'Alert Telegram', 'aria-label': 'Alert ' + base, onclick: e => { e.stopPropagation(); openAlertModal(it); } }, h('i', { class: 'fas fa-bell' })),
-    h('button', { class: 'wl-icon', type: 'button', title: 'Hapus dari watchlist', 'aria-label': 'Hapus ' + base, onclick: e => { e.stopPropagation(); wlRemoveItem(it); } }, h('i', { class: 'fas fa-trash-alt' })),
-    it.market === 'perp' ? positionLine(it) : null);
+    h('button', { class: 'wl-icon', type: 'button', title: 'Hapus dari watchlist', 'aria-label': 'Hapus ' + base, onclick: e => { e.stopPropagation(); wlRemoveItem(it); } }, h('i', { class: 'fas fa-trash-alt' })));
 }
 
 function renderWatchlist() {
@@ -3242,16 +2368,6 @@ function renderWatchlist() {
   WL_FILTERS.forEach(f => chips.appendChild(h('button', { class: 'mk-chip' + (W.filter === f[0] ? ' active' : ''), type: 'button', text: f[1], onclick: () => { W.filter = f[0]; renderWatchlist(); wlUpdatePrices(); } })));
   const box = $('wlRows');
   box.innerHTML = '';
-  if (!W.loaded) {
-    for (let i = 0; i < 3; i++) box.appendChild(h('div', { class: 'wl-row' }, h('span', { class: 'skeleton', text: 'Memuat watchlist…' })));
-    return;
-  }
-  if (W.loadError) {
-    box.appendChild(h('div', { class: 'wl-empty' },
-      h('p', { text: 'Gagal memuat watchlist: ' + W.loadError }),
-      h('button', { class: 'btn', type: 'button', text: 'Coba lagi', onclick: () => wlEnter() })));
-    return;
-  }
   let items = W.items.slice();
   if (W.filter === 'spot' || W.filter === 'perp') items = items.filter(i => i.market === W.filter);
   if (W.filter === 'gainers' || W.filter === 'losers') {
@@ -3366,14 +2482,6 @@ function openAddCoin() {
 function renderAlerts() {
   const st = $('wlTgStatus');
   st.innerHTML = '';
-  const body = $('wlAlertBody');
-  if (!W.loaded) {
-    st.appendChild(h('div', { class: 'wl-okline' }, h('span', { class: 'skeleton', text: 'Memuat status Telegram…' })));
-    body.innerHTML = '';
-    const r = body.insertRow(); const c = r.insertCell(0); c.colSpan = 8;
-    c.innerHTML = '<span class="skeleton">Memuat alert…</span>';
-    return;
-  }
   const tg = W.tg, eng = W.engine;
   if (!tg.configured) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Bot Telegram belum dikonfigurasi oleh owner, alert belum bisa mengirim notifikasi.'));
   else if (!tg.linked) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Telegram Anda belum terhubung, alert belum bisa dikirim. ', h('button', { class: 'btn btn-sm', type: 'button', text: 'Hubungkan sekarang', onclick: () => openProfile('telegram') })));
@@ -3382,20 +2490,18 @@ function renderAlerts() {
   if (tg.configured && stale) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-clock' }), ' Mesin alert belum aktif di server (owner: jalankan setupTrigger() di Apps Script).'));
   else if (tg.configured && eng.error) st.appendChild(h('div', { class: 'wl-warn' }, h('i', { class: 'fas fa-exclamation-triangle' }), ' Pengecekan harga terakhir gagal: ' + eng.error));
 
+  const body = $('wlAlertBody');
   body.innerHTML = '';
-  if (!W.alerts.length) { const r = body.insertRow(); const c = r.insertCell(0); c.colSpan = 8; c.textContent = 'Belum ada alert. Klik ikon lonceng di baris koin untuk membuat.'; return; }
-  const kindLabel = k => k === 'pct24h' ? 'Persen perubahan' : (k === 'portovalue' ? 'Nilai portofolio' : 'Harga');
+  if (!W.alerts.length) { const r = body.insertRow(); const c = r.insertCell(0); c.colSpan = 6; c.textContent = 'Belum ada alert. Klik ikon lonceng di baris koin untuk membuat.'; return; }
   W.alerts.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).forEach(a => {
     const r = body.insertRow();
     r.appendChild(td(baseOf(a.symbol) + '/USDT' + (a.market === 'perp' ? ' (Perp)' : '')));
-    r.appendChild(td(kindLabel(a.kind)));
-    r.appendChild(td(a.kind === 'pct24h' ? (a.target > 0 ? 'Naik ≥ target' : 'Turun ≤ target') : (a.condition === 'above' ? 'Naik ke atas (≥)' : 'Turun ke bawah (≤)')));
-    r.appendChild(td(a.kind === 'pct24h' ? fmtPct(a.target, true) : fmtPx(a.target) + ' USDT'));
-    r.appendChild(td(a.repeat === 'repeat' ? 'Ya' : 'Tidak'));
+    r.appendChild(td(a.condition === 'above' ? 'Naik ke atas (≥)' : 'Turun ke bawah (≤)'));
+    r.appendChild(td(fmtPx(a.target)));
     const st2 = document.createElement('td');
     const sp = h('span', { class: a.status === 'active' ? 'badge-buy' : 'badge-sell', text: a.status === 'active' ? 'AKTIF' : 'TERPICU' });
     st2.appendChild(sp);
-    if (a.triggeredAt) st2.appendChild(document.createTextNode('  ' + (a.triggeredPrice !== null && a.triggeredPrice !== undefined ? fmtPx(a.triggeredPrice) + ' · ' : '') + fmtDT(a.triggeredAt)));
+    if (a.status === 'triggered') st2.appendChild(document.createTextNode('  ' + (a.triggeredPrice !== null ? fmtPx(a.triggeredPrice) + ' · ' : '') + fmtDT(a.triggeredAt)));
     r.appendChild(st2);
     r.appendChild(td(fmtDT(a.createdAt)));
     const ac = document.createElement('td');
@@ -3419,107 +2525,27 @@ function openAlertModal(it) {
       !W.tg.configured ? ' Bot Telegram belum dikonfigurasi owner.' : ' Telegram belum terhubung, alert tidak akan terkirim. ',
       W.tg.configured ? h('button', { class: 'btn btn-sm', type: 'button', text: 'Hubungkan', onclick: () => openProfile('telegram') }) : null));
   }
-  const kind = h('select', { class: 'form-control', 'aria-label': 'Jenis alert' },
-    h('option', { value: 'price', text: 'Harga (USDT)' }),
-    h('option', { value: 'pct24h', text: 'Persen perubahan dari sekarang' }),
-    h('option', { value: 'portovalue', text: 'Nilai portofolio total (USDT)' }));
-  const cond = h('select', { class: 'form-control', 'aria-label': 'Kondisi alert' }, h('option', { value: 'above', text: 'Naik ke atas (≥ target)' }), h('option', { value: 'below', text: 'Turun ke bawah (≤ target)' }));
-  const target = h('input', { class: 'form-control', type: 'text', inputmode: 'decimal', placeholder: 'Target (USDT)', 'aria-label': 'Target alert' });
-  const targetPv = h('span', { class: 'field-preview' });
-  const help = h('p', { style: 'font-size:13px;color:var(--text-secondary)', text: '' });
-  const repeat = h('input', { type: 'checkbox', 'aria-label': 'Alert berulang' });
-  const notif = h('input', { type: 'checkbox', 'aria-label': 'Notifikasi browser' });
-  notif.checked = browserNotifEnabled();
-  const syncKind = () => {
-    if (kind.value === 'pct24h') {
-      target.placeholder = 'Target persen bertanda (mis. 5 atau -5)';
-      target.value = '5';
-      cond.disabled = true;
-      help.textContent = 'Terpicu bila harga bergerak mencapai persen ini dari harga saat alert dibuat. Harga acuan disimpan server.';
-    } else if (kind.value === 'portovalue') {
-      target.placeholder = 'Target nilai portofolio (USDT)';
-      const comp = computePortfolio(S.transactions, S.prices);
-      const usdt = S.fx && S.fx.rates && S.fx.rates.IDR ? comp.totals.value / S.fx.rates.IDR : 0;
-      target.value = usdt > 0 ? formatInputNum(Math.round(usdt)) : '';
-      cond.disabled = false;
-      help.textContent = 'Terpicu bila nilai total portofolio Anda (semua koin, dihitung server dari harga Binance USDT) mencapai target.';
-    } else {
-      target.placeholder = 'Target harga (USDT)';
-      target.value = p ? formatInputNum(p.c) : '';
-      cond.disabled = false;
-      help.textContent = 'Terpicu bila harga ' + base + '/USDT mencapai target.';
-    }
-    const v = parseNumberId(target.value);
-    targetPv.textContent = isFinite(v) ? '= ' + (kind.value === 'pct24h' ? fmtPct(v, true) : fmtPx(v) + ' USDT') : '';
-  };
-  kind.addEventListener('change', syncKind);
-  target.addEventListener('input', () => {
-    const v = parseNumberId(target.value);
-    targetPv.textContent = target.value.trim() === '' ? '' : (isFinite(v) ? '= ' + (kind.value === 'pct24h' ? fmtPct(v, true) : fmtPx(v) + ' USDT') : 'Tidak terbaca');
-    targetPv.className = 'field-preview' + (isFinite(v) ? '' : ' bad');
-  });
+  const cond = h('select', { class: 'form-control', 'aria-label': 'Kondisi alert' }, h('option', { value: 'above', text: 'Harga naik ke atas (≥ target)' }), h('option', { value: 'below', text: 'Harga turun ke bawah (≤ target)' }));
+  const target = h('input', { class: 'form-control', type: 'number', step: 'any', min: '0', placeholder: 'Target harga (USDT)', 'aria-label': 'Target harga' });
+  if (p) target.value = String(p.c);
   const save = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-bell' }), ' Buat alert');
   save.addEventListener('click', async () => {
-    const v = parseNumberId(target.value);
-    if (!isFinite(v)) return toast('Target tidak terbaca', 'error');
-    if (kind.value === 'pct24h' && v === 0) return toast('Target persen tidak boleh 0', 'error');
-    if (kind.value !== 'pct24h' && v <= 0) return toast('Target harus lebih dari 0', 'error');
-    if (notif.checked && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-      try { await Notification.requestPermission(); } catch (e) { /* abaikan */ }
-    }
-    try { localStorage.setItem('porto_browser_notif', notif.checked ? '1' : '0'); } catch (e) { /* abaikan */ }
-    syncNotifBtn();
+    const v = parseFloat(target.value);
+    if (!isFinite(v) || v <= 0) return toast('Target harga harus lebih dari 0', 'error');
     setBusy(save, true);
     try {
-      const d = await api('alert_add', { symbol: it.symbol, market: it.market, condition: kind.value === 'pct24h' ? (v > 0 ? 'above' : 'below') : cond.value, target: v, kind: kind.value, repeat: repeat.checked ? 'repeat' : 'once' });
+      const d = await api('alert_add', { symbol: it.symbol, market: it.market, condition: cond.value, target: v });
       W.alerts = d.alerts;
-      W.prevAlerts = alertSnapshot();
       renderAlerts(); renderWatchlist(); wlUpdatePrices();
-      toast('Alert dibuat: dikirim ke Telegram saat target tercapai', 'success');
+      toast('Alert dibuat: dikirim ke Telegram saat harga tercapai', 'success');
       closeModal();
     } catch (err) { reportError(err); }
     finally { setBusy(save, false); }
   });
-  box.appendChild(h('div', { class: 'wl-fields' }, kind, cond, target, targetPv, help,
-    h('label', null, repeat, ' Alert berulang (tetap aktif sesudah terpicu, jeda minimal 15 menit)'),
-    h('label', null, notif, ' Notifikasi browser juga (saat tab terbuka)'),
-    save));
-  box.appendChild(h('p', { style: 'margin-top:14px;font-size:12px;color:var(--text-secondary)', text: 'Server mengecek harga tiap 1 menit (walau tab ditutup).' + (it.market === 'perp' ? ' Alert Perp memakai harga futures bila tersedia, jika tidak memakai harga spot.' : '') }));
-  openModal('Alert ' + base, box);
-  syncKind();
+  box.appendChild(h('div', { class: 'wl-fields' }, cond, target, save));
+  box.appendChild(h('p', { style: 'margin-top:14px;font-size:12px;color:var(--text-secondary)', text: 'Server mengecek harga tiap 1 menit (walau tab ditutup). Alert aktif sekali, setelah terpicu perlu dibuat ulang.' + (it.market === 'perp' ? ' Alert Perp memakai harga futures bila tersedia, jika tidak memakai harga spot.' : '') }));
+  openModal('Alert Harga ' + base, box);
   target.focus();
-}
-
-function syncNotifBtn() {
-  const b = $('notifBtn');
-  if (!b) return;
-  const on = browserNotifEnabled() && typeof Notification !== 'undefined' && Notification.permission === 'granted';
-  b.innerHTML = '<i class="fas fa-bell"></i> Notifikasi Browser: ' + (on ? 'Aktif' : 'Nonaktif');
-}
-
-/* ======================= KEKUATAN PASSWORD ======================= */
-function pwStrength(pw) {
-  pw = String(pw || '');
-  let score = 0;
-  if (pw.length >= 10) score++;
-  if (pw.length >= 14) score++;
-  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
-  if (/\d/.test(pw)) score++;
-  if (/[^A-Za-z0-9]/.test(pw)) score++;
-  const labels = ['Sangat lemah', 'Lemah', 'Sedang', 'Kuat', 'Sangat kuat', 'Sangat kuat'];
-  const colors = ['#e53935', '#e53935', '#ffa94d', '#2a9d8f', '#22c55e', '#22c55e'];
-  return { score: score, label: pw ? labels[Math.min(score, 5)] : '', color: colors[Math.min(score, 5)], ok: pw.length >= 10 };
-}
-function bindStrength(input, bar, label) {
-  if (!input || !bar || !label) return;
-  const upd = () => {
-    const r = pwStrength(input.value);
-    bar.style.width = (r.score / 5 * 100) + '%';
-    bar.style.background = r.color;
-    label.textContent = input.value ? 'Kekuatan: ' + r.label + (r.ok ? '' : ' (minimal 10 karakter)') : '';
-  };
-  input.addEventListener('input', upd);
-  upd();
 }
 
 /* ======================= PROFIL AKUN ======================= */
@@ -3545,16 +2571,12 @@ function renderProfile(box, p, focus) {
 
   box.appendChild(h('h4', { text: 'Ganti Password' }));
   const oldP = h('input', { class: 'form-control', type: 'password', placeholder: 'Password lama', autocomplete: 'current-password', 'aria-label': 'Password lama' });
-  const newP = h('input', { class: 'form-control', type: 'password', placeholder: 'Password baru (min. 10 karakter)', autocomplete: 'new-password', 'aria-label': 'Password baru' });
-  const pwBar = h('i', null);
-  const pwMeter = h('div', { class: 'strength' }, pwBar);
-  const pwLabel = h('div', { class: 'strength-label' });
-  bindStrength(newP, pwBar, pwLabel);
+  const newP = h('input', { class: 'form-control', type: 'password', placeholder: 'Password baru (min. 6 karakter)', autocomplete: 'new-password', 'aria-label': 'Password baru' });
   const conf = h('input', { class: 'form-control', type: 'password', placeholder: 'Ulangi password baru', autocomplete: 'new-password', 'aria-label': 'Ulangi password baru' });
   const btn = h('button', { class: 'btn', type: 'button' }, h('i', { class: 'fas fa-key' }), ' Simpan password');
   btn.addEventListener('click', async () => {
     if (!oldP.value) return toast('Isi password lama', 'error');
-    if (newP.value.length < 10) return toast('Password baru minimal 10 karakter', 'error');
+    if (newP.value.length < 6) return toast('Password baru minimal 6 karakter', 'error');
     if (newP.value !== conf.value) return toast('Konfirmasi password tidak sama', 'error');
     if (newP.value === oldP.value) return toast('Password baru harus berbeda dari yang lama', 'error');
     setBusy(btn, true);
@@ -3565,7 +2587,7 @@ function renderProfile(box, p, focus) {
     } catch (err) { reportError(err); }
     finally { setBusy(btn, false); }
   });
-  box.appendChild(h('div', { class: 'wl-fields' }, oldP, newP, pwMeter, pwLabel, conf, btn));
+  box.appendChild(h('div', { class: 'wl-fields' }, oldP, newP, conf, btn));
 
   box.appendChild(h('h4', { id: 'profileTg', text: 'Notifikasi Telegram' }));
   const tgBox = h('div', null);
@@ -3659,7 +2681,7 @@ function applyRole() {
 function fmtDT(iso) {
   if (!iso) return '-';
   const d = new Date(iso);
-  return isNaN(d.getTime()) ? '-' : d.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  return isNaN(d.getTime()) ? '-' : d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
 function roleBadgeEl(role) {
@@ -3729,7 +2751,7 @@ function renderAdminUsers() {
   $('statUsers').textContent = users.length;
   $('statAdmins').textContent = users.filter(u => u.role === 'admin' || u.role === 'owner').length;
   $('statDisabled').textContent = users.filter(u => u.status === 'disabled').length;
-  $('statTx').textContent = users.reduce((s, u) => s + u.txCount, 0).toLocaleString('id-ID');
+  $('statTx').textContent = users.reduce((s, u) => s + u.txCount, 0).toLocaleString('en-US');
 
   const body = $('adminUsersBody');
   body.innerHTML = '';
@@ -3773,7 +2795,7 @@ async function onAdminAddUser(e) {
   e.preventDefault();
   const username = $('adminNewUser').value.trim(), password = $('adminNewPass').value, role = $('adminRole').value;
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return toast('Username 3-30 karakter (huruf, angka, _ . -)', 'error');
-  if (password.length < 10) return toast('Password minimal 10 karakter', 'error');
+  if (password.length < 6) return toast('Password minimal 6 karakter', 'error');
   const btn = $('adminAddBtn');
   setBusy(btn, true);
   const d = await adminDo('admin_addUser', { username: username, password: password, role: role }, 'User ' + username + ' ditambahkan');
@@ -3803,7 +2825,7 @@ async function adminDelete(u) {
 function adminResetPw(u) {
   const box = document.createElement('div');
   const lbl = document.createElement('label');
-  lbl.textContent = 'Password baru untuk ' + u.username + ' (min. 10 karakter)';
+  lbl.textContent = 'Password baru untuk ' + u.username + ' (min. 6 karakter)';
   lbl.style.cssText = 'display:block;margin-bottom:8px;color:var(--text-secondary)';
   const inp = document.createElement('input');
   inp.type = 'password'; inp.className = 'form-control'; inp.autocomplete = 'new-password';
@@ -3811,7 +2833,7 @@ function adminResetPw(u) {
   save.className = 'btn'; save.style.marginTop = '15px';
   save.innerHTML = '<i class="fas fa-save"></i> Simpan';
   const submit = async () => {
-    if (inp.value.length < 10) return toast('Password minimal 10 karakter', 'error');
+    if (inp.value.length < 6) return toast('Password minimal 6 karakter', 'error');
     setBusy(save, true);
     const d = await adminDo('admin_setPassword', { username: u.username, password: inp.value }, 'Password ' + u.username + ' diubah');
     setBusy(save, false);
@@ -3838,7 +2860,7 @@ async function adminViewTx(u) {
   wrap.style.overflowX = 'auto';
   const tbl = document.createElement('table');
   tbl.style.minWidth = '600px';
-  tbl.innerHTML = '<thead><tr><th>Tanggal</th><th>Koin</th><th>Tipe</th><th>Harga</th><th>Kuantitas</th><th>Nilai</th></tr></thead>';
+  tbl.innerHTML = '<thead><tr><th>Date</th><th>Coin</th><th>Type</th><th>Price</th><th>Quantity</th><th>Value</th></tr></thead>';
   const tb = document.createElement('tbody');
   if (!txs.length) { const r = tb.insertRow(); const c = r.insertCell(0); c.colSpan = 6; c.textContent = 'Belum ada transaksi.'; }
   txs.forEach(t => {
@@ -3847,7 +2869,7 @@ async function adminViewTx(u) {
     r.appendChild(td(t.coin));
     r.appendChild(td(t.type.toUpperCase(), t.type === 'buy' ? 'positive' : 'negative'));
     r.appendChild(td(fmtIDR(t.price)));
-    r.appendChild(td(fmtQty(t.quantity)));
+    r.appendChild(td(t.quantity.toLocaleString('en-US', { maximumFractionDigits: 8 })));
     r.appendChild(td(fmtIDR(t.quantity * t.price)));
   });
   tbl.appendChild(tb); wrap.appendChild(tbl); box.appendChild(wrap);
@@ -3934,90 +2956,7 @@ function init() {
   $('transactionForm').addEventListener('submit', onAddSingle);
   $('batchForm').addEventListener('submit', onAddBatch);
   $('clearTransactions').addEventListener('click', onClearAll);
-  $('transactionTable').addEventListener('click', onTxTableClick);
-  $('modeNominal').addEventListener('click', () => setInputMode('nominal'));
-  $('modeQuantity').addEventListener('click', () => setInputMode('quantity'));
-  $('cancelEditBtn').addEventListener('click', resetTxForm);
-  ['price', 'modalBeli', 'quantity', 'fee'].forEach(id => $(id).addEventListener('input', updateInputPreviews));
-  $('exportCsvBtn').addEventListener('click', exportTxCsv);
-  $('exportExcelBtn').addEventListener('click', exportSummaryCsv);
-  $('batchTemplateBtn').addEventListener('click', downloadTemplate);
-  $('csvFile').addEventListener('change', onCsvFile);
-  $('txSearch').addEventListener('input', e => { S.txFilter.q = e.target.value.trim(); S.txFilter.page = 1; updateTransactionTable(); });
-  $('txFrom').addEventListener('change', e => { S.txFilter.from = e.target.value; S.txFilter.page = 1; updateTransactionTable(); });
-  $('txTo').addEventListener('change', e => { S.txFilter.to = e.target.value; S.txFilter.page = 1; updateTransactionTable(); });
-  $('txPerPage').addEventListener('change', e => { S.txFilter.perPage = Number(e.target.value) || 25; S.txFilter.page = 1; updateTransactionTable(); });
-  document.querySelectorAll('#txTable th.sortable').forEach(th => th.addEventListener('click', () => {
-    const f = S.txFilter;
-    if (f.sort === th.dataset.sort) f.dir = -f.dir;
-    else { f.sort = th.dataset.sort; f.dir = -1; }
-    updateTransactionTable();
-  }));
-  $('priceRetryBtn').addEventListener('click', () => { S.priceRetry = 0; updatePrices(); });
-  $('wlRetry').addEventListener('click', () => { W.pollOkAt = 0; wlRefreshStreams(); wlUpdateLive(); });
-  $('notifBtn').addEventListener('click', async () => {
-    if (typeof Notification === 'undefined') return toast('Browser ini tidak mendukung notifikasi', 'error');
-    if (!browserNotifEnabled()) {
-      if (Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) { /* abaikan */ } }
-      if (Notification.permission !== 'granted') return toast('Izin notifikasi ditolak browser', 'error');
-      try { localStorage.setItem('porto_browser_notif', '1'); } catch (e) { /* abaikan */ }
-      toast('Notifikasi browser aktif', 'success');
-    } else {
-      try { localStorage.setItem('porto_browser_notif', '0'); } catch (e) { /* abaikan */ }
-      toast('Notifikasi browser nonaktif', 'info');
-    }
-    syncNotifBtn();
-  });
-  syncNotifBtn();
-
-  // Lupa password & lihat password
-  $('pwToggle').addEventListener('click', () => {
-    const inp = $('key');
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-  });
-  $('forgotLink').addEventListener('click', () => {
-    $('forgotBox').classList.remove('hidden');
-    $('forgotStep1').classList.remove('hidden');
-    $('forgotStep2').classList.add('hidden');
-    $('forgotUser').value = $('username').value.trim();
-    $('forgotUser').focus();
-  });
-  $('forgotBackBtn').addEventListener('click', () => $('forgotBox').classList.add('hidden'));
-  bindStrength($('forgotNewPass'), $('forgotStrengthBar'), $('forgotStrengthLabel'));
-  bindStrength($('adminNewPass'), $('adminStrengthBar'), $('adminStrengthLabel'));
-  $('forgotSendBtn').addEventListener('click', async () => {
-    const uname = $('forgotUser').value.trim();
-    if (!uname) return showAlert('Isi username terlebih dahulu', 'error');
-    const btn = $('forgotSendBtn');
-    setBusy(btn, true);
-    try {
-      await api('forgot_request', { username: uname });
-      $('forgotStep1').classList.add('hidden');
-      $('forgotStep2').classList.remove('hidden');
-      showAlert('Jika akun terhubung ke Telegram, kode reset telah dikirim. Periksa chat bot Anda.', 'success');
-      $('forgotCode').focus();
-    } catch (err) { showAlert(err.message, 'error'); }
-    finally { setBusy(btn, false); }
-  });
-  $('forgotResetBtn').addEventListener('click', async () => {
-    const uname = $('forgotUser').value.trim();
-    const code = $('forgotCode').value.trim();
-    const np = $('forgotNewPass').value, cf = $('forgotConfPass').value;
-    if (!/^\d{6}$/.test(code)) return showAlert('Kode harus 6 digit angka', 'error');
-    if (np.length < 10) return showAlert('Password baru minimal 10 karakter', 'error');
-    if (np !== cf) return showAlert('Konfirmasi password tidak sama', 'error');
-    const btn = $('forgotResetBtn');
-    setBusy(btn, true);
-    try {
-      await api('forgot_reset', { username: uname, code: code, newPassword: np });
-      $('forgotBox').classList.add('hidden');
-      $('forgotCode').value = ''; $('forgotNewPass').value = ''; $('forgotConfPass').value = '';
-      $('username').value = uname;
-      showAlert('Password berhasil direset. Silakan login dengan password baru.', 'success');
-      $('key').focus();
-    } catch (err) { showAlert(err.message, 'error'); }
-    finally { setBusy(btn, false); }
-  });
+  $('transactionTable').addEventListener('click', onDeleteRow);
 
   // Chart
   document.querySelectorAll('.chart-btn').forEach(btn => btn.addEventListener('click', () => {
