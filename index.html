@@ -72,7 +72,10 @@ background:linear-gradient(-45deg,#0a0a14,#0f0f1f,#1a1a2e,#16213e,#0f3460);backg
 body.light-theme{--secondary:#f5f7fa;--success:#2a9d8f;--danger:#e53935;--warning:#ff9800;--dark:#f5f7fa;--card-bg:#fff;--card-border:#e0e0e0;--text-primary:#2a2b36;--text-secondary:#666;--shadow:0 10px 30px rgba(0,0,0,.1);--soft:rgba(224,224,224,.3)}
 #portfolioPage{background:linear-gradient(135deg,#1a1c28,#2a2b36);color:var(--text-primary);min-height:100vh;padding:20px;transition:var(--transition)}
 body.light-theme #portfolioPage{background:linear-gradient(135deg,#e4edf5,#f5f7fa)}
-.container{max-width:1400px;margin:0 auto;background:rgba(30,31,41,.7);backdrop-filter:blur(10px);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px;border:1px solid rgba(58,59,70,.5)}
+#candleBg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.26;-webkit-mask-image:linear-gradient(#000 25%,transparent 92%);mask-image:linear-gradient(#000 25%,transparent 92%)}
+body.light-theme #candleBg{opacity:.2}
+#candleBg svg{width:100%;height:100%;display:block}
+.container{position:relative;z-index:1;max-width:1400px;margin:0 auto;background:rgba(30,31,41,.7);backdrop-filter:blur(10px);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px;border:1px solid rgba(58,59,70,.5)}
 body.light-theme .container{background:rgba(245,247,250,.9);border-color:rgba(224,224,224,.5)}
 .app-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--card-border);margin-bottom:30px;gap:15px;flex-wrap:wrap}
 .app-title{display:flex;align-items:center;gap:15px}
@@ -290,7 +293,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
     </div>
     <div class="input-group">
       <label for="key">PASSWORD</label>
-      <input type="password" id="key" placeholder="Enter your secret key" autocomplete="current-password">
+      <input type="password" id="key" placeholder="Enter your Password" autocomplete="current-password">
       <span class="input-icon">🔑</span>
     </div>
     <button class="btn-login" id="loginBtn">ACCESS PORTFOLIO</button>
@@ -300,6 +303,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
 
 <!-- ============ PORTFOLIO ============ -->
 <div id="portfolioPage" class="hidden">
+  <div id="candleBg" aria-hidden="true"></div>
   <div class="container">
     <header class="app-header">
       <div class="app-title">
@@ -2552,7 +2556,6 @@ function openAlertModal(it) {
   target.focus();
 }
 
-/* ======================= PROFIL AKUN ======================= */
 async function openProfile(focus) {
   openModal('Profil Akun', h('div', { class: 'loading-text' }, h('span', { class: 'spinner' }), ' Memuat profil...'));
   let d;
@@ -2647,7 +2650,6 @@ function renderTgSection(tgBox) {
   tgBox.appendChild(area);
 }
 
-/* ======================= ADMIN PANEL ======================= */
 const ADMIN = { users: [] };
 
 function activateTab(id) {
@@ -2998,6 +3000,31 @@ function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+})();
+
+/* ---- background candlestick dekoratif (ikut tema lewat --success / --danger) ---- */
+(function () {
+  const host = document.getElementById('candleBg');
+  if (!host) return;
+  let timer = null;
+  function draw() {
+    const W = Math.max(window.innerWidth, 320), H = Math.max(window.innerHeight, 400);
+    const step = 22, n = Math.ceil(W / step) + 1;
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    let y = H * 0.55, out = '';
+    for (let i = 0; i < n; i++) {
+      const o = y, c = y + (rnd() - 0.5) * 70;
+      const hi = Math.min(o, c) - rnd() * 28, lo = Math.max(o, c) + rnd() * 28;
+      const cx = 12 + i * step, col = c < o ? 'var(--success)' : 'var(--danger)';
+      out += '<line x1="' + cx + '" x2="' + cx + '" y1="' + hi.toFixed(1) + '" y2="' + lo.toFixed(1) + '" stroke="' + col + '" stroke-width="2"/>' +
+        '<rect x="' + (cx - 6) + '" y="' + Math.min(o, c).toFixed(1) + '" width="12" height="' + Math.max(4, Math.abs(c - o)).toFixed(1) + '" fill="' + col + '" rx="2"/>';
+      y = Math.max(H * 0.28, Math.min(H * 0.72, c - 4));
+    }
+    host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice">' + out + '</svg>';
+  }
+  draw();
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(draw, 200); });
 })();
 </script>
 </body>
