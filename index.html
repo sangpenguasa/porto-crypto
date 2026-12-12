@@ -72,9 +72,7 @@ background:linear-gradient(-45deg,#0a0a14,#0f0f1f,#1a1a2e,#16213e,#0f3460);backg
 body.light-theme{--secondary:#f5f7fa;--success:#2a9d8f;--danger:#e53935;--warning:#ff9800;--dark:#f5f7fa;--card-bg:#fff;--card-border:#e0e0e0;--text-primary:#2a2b36;--text-secondary:#666;--shadow:0 10px 30px rgba(0,0,0,.1);--soft:rgba(224,224,224,.3)}
 #portfolioPage{background:linear-gradient(135deg,#1a1c28,#2a2b36);color:var(--text-primary);min-height:100vh;padding:20px;transition:var(--transition)}
 body.light-theme #portfolioPage{background:linear-gradient(135deg,#e4edf5,#f5f7fa)}
-#candleBg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.26;-webkit-mask-image:linear-gradient(#000 25%,transparent 92%);mask-image:linear-gradient(#000 25%,transparent 92%)}
-body.light-theme #candleBg{opacity:.2}
-#candleBg svg{width:100%;height:100%;display:block}
+#netBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
 .container{position:relative;z-index:1;max-width:1400px;margin:0 auto;background:rgba(30,31,41,.7);backdrop-filter:blur(10px);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px;border:1px solid rgba(58,59,70,.5)}
 body.light-theme .container{background:rgba(245,247,250,.9);border-color:rgba(224,224,224,.5)}
 .app-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--card-border);margin-bottom:30px;gap:15px;flex-wrap:wrap}
@@ -303,7 +301,7 @@ button.username-container:hover{background:rgba(67,97,238,.22);color:var(--text-
 
 <!-- ============ PORTFOLIO ============ -->
 <div id="portfolioPage" class="hidden">
-  <div id="candleBg" aria-hidden="true"></div>
+  <canvas id="netBg" aria-hidden="true"></canvas>
   <div class="container">
     <header class="app-header">
       <div class="app-title">
@@ -2556,6 +2554,7 @@ function openAlertModal(it) {
   target.focus();
 }
 
+/* ======================= PROFIL AKUN ======================= */
 async function openProfile(focus) {
   openModal('Profil Akun', h('div', { class: 'loading-text' }, h('span', { class: 'spinner' }), ' Memuat profil...'));
   let d;
@@ -2650,6 +2649,7 @@ function renderTgSection(tgBox) {
   tgBox.appendChild(area);
 }
 
+/* ======================= ADMIN PANEL ======================= */
 const ADMIN = { users: [] };
 
 function activateTab(id) {
@@ -3002,29 +3002,69 @@ function init() {
 document.addEventListener('DOMContentLoaded', init);
 })();
 
-/* ---- background candlestick dekoratif (ikut tema lewat --success / --danger) ---- */
+/* ---- background jaringan partikel (hemat baterai: berhenti saat tab/halaman tidak terlihat) ---- */
 (function () {
-  const host = document.getElementById('candleBg');
-  if (!host) return;
-  let timer = null;
-  function draw() {
-    const W = Math.max(window.innerWidth, 320), H = Math.max(window.innerHeight, 400);
-    const step = 22, n = Math.ceil(W / step) + 1;
-    let seed = 7;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    let y = H * 0.55, out = '';
-    for (let i = 0; i < n; i++) {
-      const o = y, c = y + (rnd() - 0.5) * 70;
-      const hi = Math.min(o, c) - rnd() * 28, lo = Math.max(o, c) + rnd() * 28;
-      const cx = 12 + i * step, col = c < o ? 'var(--success)' : 'var(--danger)';
-      out += '<line x1="' + cx + '" x2="' + cx + '" y1="' + hi.toFixed(1) + '" y2="' + lo.toFixed(1) + '" stroke="' + col + '" stroke-width="2"/>' +
-        '<rect x="' + (cx - 6) + '" y="' + Math.min(o, c).toFixed(1) + '" width="12" height="' + Math.max(4, Math.abs(c - o)).toFixed(1) + '" fill="' + col + '" rx="2"/>';
-      y = Math.max(H * 0.28, Math.min(H * 0.72, c - 4));
-    }
-    host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice">' + out + '</svg>';
+  const cv = document.getElementById('netBg'), page = document.getElementById('portfolioPage');
+  if (!cv || !page) return;
+  const ctx = cv.getContext('2d');
+  const coarse = window.matchMedia('(pointer:coarse)').matches;
+  const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const FRAME_MS = coarse ? 1000 / 30 : 1000 / 50;
+  let w = 0, h = 0, pts = [], raf = 0, last = 0, mx = -999, my = -999;
+
+  function resize() {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.min(coarse ? 42 : 100, Math.floor(w * h / 15000));
+    while (pts.length < n) pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
+    pts.length = n;
   }
-  draw();
-  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(draw, 200); });
+  function frame(t) {
+    raf = 0;
+    if (document.hidden || page.classList.contains('hidden')) return;   // berhenti; dilanjutkan oleh start()
+    raf = requestAnimationFrame(frame);
+    if (t - last < FRAME_MS) return;
+    last = t;
+    const light = document.body.classList.contains('light-theme');
+    const rgb = light ? '67,97,238' : '160,170,255';
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (!still) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < 16900) {
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.36 * (1 - Math.sqrt(d2) / 130)).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      const mdx = a.x - mx, mdy = a.y - my;
+      if (mdx * mdx + mdy * mdy < 19600) {
+        ctx.strokeStyle = 'rgba(' + rgb + ',.45)';
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(' + rgb + ',.6)';
+      ctx.beginPath(); ctx.arc(a.x, a.y, 2, 0, 6.2832); ctx.fill();
+    }
+  }
+  function start() { if (!raf && !document.hidden && !page.classList.contains('hidden')) raf = requestAnimationFrame(frame); }
+
+  resize();
+  let rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); start(); }, 200); });
+  window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+  window.addEventListener('pointerleave', function () { mx = my = -999; });
+  document.addEventListener('visibilitychange', start);
+  new MutationObserver(start).observe(page, { attributes: true, attributeFilter: ['class'] });
+  start();
 })();
 </script>
 </body>
