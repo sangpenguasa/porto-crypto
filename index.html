@@ -14,8 +14,10 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins','Segoe UI',Tahoma,sans-serif;background:#000;min-height:100vh;overflow-x:hidden;color:var(--text-primary);color-scheme:dark}
-body.light-theme{color-scheme:light}
+body{font-family:'Poppins','Segoe UI',Tahoma,sans-serif;background:#000;min-height:100vh;overflow-x:hidden;color:var(--text-primary)}
+/* color-scheme HANYA di wadah tanpa iframe: jika di body, widget TradingView (transparan) jadi putih di mode gelap */
+.modal,.table-container,.mk-list{color-scheme:dark}
+body.light-theme .modal,body.light-theme .table-container,body.light-theme .mk-list{color-scheme:light}
 .hidden{display:none!important}
 
 /* ---------- Animations ---------- */
